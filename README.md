@@ -1,6 +1,6 @@
 # Liquid Glass Portfolio
 
-Personal portfolio of **Enrico Secco** — Frontend Software Engineer — built as a study in
+Personal portfolio of **Enrico Secco** — Senior Frontend Engineer — built as a study in
 **material design systems**: the same content, the same glass physics, two opposite worlds.
 
 🔗 **Live:** [liquid-glass-pf.vercel.app](https://liquid-glass-pf.vercel.app) · [/memphis variant](https://liquid-glass-pf.vercel.app/memphis)

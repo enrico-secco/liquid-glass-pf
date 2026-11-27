@@ -4,7 +4,7 @@ import "./globals.css";
 import Runtime from "@/components/Runtime";
 import LensFilter from "@/components/LensFilter";
 import Cursor from "@/components/Cursor";
-import { site } from "@/content/content";
+import { site, engineering } from "@/content/content";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -42,11 +42,13 @@ export const metadata: Metadata = {
     locale: "en_US",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${site.name} — ${site.role}`,
     description: site.description,
   },
   robots: { index: true, follow: true },
+  // Advertise the Markdown rendition (served for LLMs / agents).
+  alternates: { canonical: "/", types: { "text/markdown": "/index.md" } },
 };
 
 // Structured data: lets search engines read the portfolio as a Person
@@ -56,10 +58,20 @@ const personJsonLd = {
   "@type": "Person",
   name: site.name,
   jobTitle: site.role,
+  description: site.description,
   email: `mailto:${site.email}`,
   url: site.url,
-  worksFor: { "@type": "Organization", name: "Wiley" },
-  alumniOf: "UniFil — Centro Universitário Filadélfia",
+  image: `${site.url}/opengraph-image`,
+  worksFor: { "@type": "Organization", name: "Wiley", url: "https://www.wiley.com" },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "UniFil — Centro Universitário Filadélfia",
+  },
+  // Topics the person is an authority on — feeds knowledge panels / LLM entity facts.
+  knowsAbout: [
+    ...new Set(engineering.flatMap((g) => g.items).concat(["Frontend architecture", "Web performance", "End-to-end testing"])),
+  ],
+  subjectOf: { "@type": "DigitalDocument", name: "CV", url: `${site.url}/cv.md`, encodingFormat: "text/markdown" },
   address: { "@type": "PostalAddress", addressCountry: "BR" },
   knowsLanguage: ["en", "pt-BR"],
   sameAs: site.socials.map((s) => s.href),

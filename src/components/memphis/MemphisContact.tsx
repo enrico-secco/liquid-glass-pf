@@ -59,6 +59,12 @@ export default function MemphisContact() {
                     {social.label}
                   </MagneticButton>
                 ))}
+                <MagneticButton
+                  href={site.cv}
+                  className="chip px-4 py-2 text-[13px] font-medium text-(--fg)"
+                >
+                  CV
+                </MagneticButton>
               </nav>
             </GlassSurface>
           </Reveal>

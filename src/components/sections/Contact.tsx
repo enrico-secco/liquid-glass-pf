@@ -50,6 +50,14 @@ export default function Contact() {
                 {social.label}
               </a>
             ))}
+            <a
+              href={site.cv}
+              target="_blank"
+              rel="noopener"
+              className="px-3 py-1.5 font-mono text-[12px] text-(--muted) transition-colors duration-300 hover:text-(--fg)"
+            >
+              CV
+            </a>
           </nav>
         </div>
       </footer>

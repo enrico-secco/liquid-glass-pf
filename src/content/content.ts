@@ -28,14 +28,16 @@ export type Project = {
 
 export const site = {
   name: "Enrico Secco",
-  role: "Frontend Software Engineer",
+  role: "Senior Frontend Engineer",
   statement:
     "Building interfaces where engineering, performance and product experience meet.",
   email: "enricoluizsecco@gmail.com",
   // Production domain — sitemap, robots, canonical and Open Graph derive from it.
-  url: "https://liquid-glass-pf.vercel.app",
+  url: "https://enricosecco.com",
+  // Public CV (PDF) — linked in the footer, sitemap, llms.txt and cv.md.
+  cv: "/enrico-secco-cv.pdf",
   description:
-    "Frontend Engineer with 5+ years of experience in React, TypeScript and GraphQL — driving frontend modernization, leading technical initiatives and contributing to scalable architectures for business-critical systems.",
+    "Senior Frontend Engineer with 6+ years of experience in React, TypeScript and GraphQL — driving frontend modernization, leading technical initiatives and contributing to scalable architectures for business-critical systems.",
   nav: [
     { label: "Work", href: "#work" },
     { label: "Experience", href: "#experience" },
@@ -53,7 +55,7 @@ export const hero = {
   location: "Brazil · Remote",
   stack: ["React", "TypeScript", "Next.js", "GraphQL"],
   stats: [
-    { value: "5+", label: "years building for the web" },
+    { value: "6+", label: "years building for the web" },
     { value: "90%", label: "ops cost cut at Wiley's ecommerce" },
   ],
 };
@@ -196,7 +198,7 @@ export const engineering = [
 export const about = {
   lead: "I care about the part of software people actually touch.",
   body: [
-    "Frontend engineer with 5+ years across React, TypeScript and GraphQL — driving frontend modernization, leading technical initiatives and shipping scalable architectures for business-critical systems.",
+    "Senior frontend engineer with 6+ years across React, TypeScript and GraphQL — driving frontend modernization, leading technical initiatives and shipping scalable architectures for business-critical systems.",
     "Away from the codebase, I organize tech meetups for Google Developers Group Londrina, helping local developers share knowledge.",
   ],
   facts: [
