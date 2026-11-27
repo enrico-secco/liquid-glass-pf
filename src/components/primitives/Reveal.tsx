@@ -30,7 +30,15 @@ export default function Reveal({ children, className, delay = 0 }: Props) {
       whileInView={
         reduced
           ? { opacity: 1 }
-          : { opacity: 1, y: 0, filter: "blur(0px)" }
+          : {
+              opacity: 1,
+              y: 0,
+              filter: "blur(0px)",
+              // Remove the filter once settled: a resting blur(0px) keeps a
+              // filtered layer around glass (backdrop-filter) children, which
+              // Chromium on macOS can render blurry.
+              transitionEnd: { filter: "none" },
+            }
       }
       viewport={{ once: true, margin: "-10% 0px" }}
       transition={{

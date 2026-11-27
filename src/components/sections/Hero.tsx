@@ -30,7 +30,18 @@ function MaskedLine({
         initial={
           reduced ? { opacity: 0 } : { y: "110%", filter: "blur(8px)" }
         }
-        animate={reduced ? { opacity: 1 } : { y: "0%", filter: "blur(0px)" }}
+        animate={
+          reduced
+            ? { opacity: 1 }
+            : {
+                y: "0%",
+                filter: "blur(0px)",
+                // Drop the filter entirely at rest: a lingering blur(0px)
+                // keeps the element on a filtered layer, which Chromium on
+                // macOS can rasterize soft (see Reveal.tsx).
+                transitionEnd: { filter: "none" },
+              }
+        }
         transition={{ duration: 1.1, delay, ease: [...EASE] }}
       >
         {children}
@@ -55,7 +66,12 @@ function HeroGlassStack() {
     <motion.div
       className="relative hidden lg:block"
       initial={reduced ? { opacity: 0 } : { opacity: 0, y: 32, filter: "blur(8px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      animate={{
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+        transitionEnd: { filter: "none" },
+      }}
       transition={{ duration: 1.2, delay: 0.9, ease: [...EASE] }}
     >
       {/* Backlight — the glass stack sits in front of its own light
@@ -179,11 +195,13 @@ export default function Hero() {
   });
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -80]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
-  const contentBlur = useTransform(
-    scrollYProgress,
-    [0, 0.75],
-    ["blur(0px)", "blur(6px)"]
-  );
+  // "none" (not blur(0px)) at rest: any filter on this ancestor turns it
+  // into a filtered layer + backdrop root for the glass inside it, which
+  // left the whole hero blurry in Chromium on macOS.
+  const contentBlur = useTransform(scrollYProgress, (p) => {
+    const px = Math.min(p / 0.75, 1) * 6;
+    return px < 0.05 ? "none" : `blur(${px.toFixed(2)}px)`;
+  });
 
   return (
     <section

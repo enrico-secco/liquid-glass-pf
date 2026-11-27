@@ -29,7 +29,7 @@ function MaskedLine({
       <motion.span
         className="block"
         initial={reduced ? { opacity: 0 } : { y: "110%", filter: "blur(8px)" }}
-        animate={reduced ? { opacity: 1 } : { y: "0%", filter: "blur(0px)" }}
+        animate={reduced ? { opacity: 1 } : { y: "0%", filter: "blur(0px)", transitionEnd: { filter: "none" } }}
         transition={{ duration: 1.1, delay, ease: [...EASE] }}
       >
         {children}
