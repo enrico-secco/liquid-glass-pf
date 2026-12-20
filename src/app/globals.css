@@ -279,6 +279,47 @@ button.glass:active {
   transition: opacity var(--motion-medium) var(--ease);
 }
 
+/* Glass button (MagneticButton glass): the glass is its own layer behind
+   the label, so it can swell past it and wobble (kit-style hover). */
+.glass-button__body {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  --light-a: 0.16;
+}
+.memphis .glass-button__body {
+  --light-a: 0.3;
+}
+.glass-button:active > .glass-button__body {
+  background: var(--glass-bg-strong);
+}
+/* The light of a press. __light: soft white where the press is held.
+   __flash: light let in at the press; screen brightens what is there and
+   keeps its colour, then it fades as it spreads. */
+.glass-button__light,
+.glass-button__flash {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.glass-button__light {
+  background: radial-gradient(
+    circle calc(var(--lr, 90) * 1px) at var(--lx, 50%) var(--ly, 50%),
+    rgb(255 255 255 / calc(var(--light, 0) * var(--light-a))),
+    transparent 100%
+  );
+}
+.glass-button__flash {
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle calc(var(--fr, 60) * 1px) at var(--lx, 50%) var(--ly, 50%),
+    rgb(255 255 255 / min(0.62, calc(var(--flash, 0) * 0.5))),
+    rgb(255 255 255 / min(0.3, calc(var(--flash, 0) * 0.24))) 50%,
+    transparent 100%
+  );
+}
+
 /* ---------------------------------------------------------------------------
    Film grain — one fixed layer for the whole page, kills banding. Spec §5.1
 --------------------------------------------------------------------------- */
