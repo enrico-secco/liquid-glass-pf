@@ -60,7 +60,7 @@ const j = workShots.jipes;
 const e = workShots.esiosecco;
 
 export const clientWorkCopy = {
-  eyebrow: "Client work · live",
+  eyebrow: "Client work",
   sectionTitle: "Client work",
   intro:
     "I designed and built these two sites for businesses in Londrina. One of them is my dad's office. Both are live.",
