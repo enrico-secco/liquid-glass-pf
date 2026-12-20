@@ -66,7 +66,7 @@ export default function GlassNav({
       transition={{ duration: 0.8, delay: 0.5, ease: [...EASE] }}
     >
       <motion.nav
-        className="glass flex items-center gap-0.5 rounded-full py-1.5 pl-4 pr-1.5 sm:gap-1 sm:pl-5"
+        className="glass flex items-center gap-0.5 rounded-full py-1.5 pl-3.5 pr-1.5 min-[380px]:pl-4 sm:gap-1 sm:pl-5"
         animate={{ scale: scrolled ? 0.96 : 1 }}
         transition={SPRING}
         style={{
@@ -110,7 +110,7 @@ export default function GlassNav({
                 )}
                 <a
                   href={item.href}
-                  className={`relative block rounded-full px-2 py-2 text-[12px] transition-colors duration-300 sm:px-4 sm:text-[13px] ${
+                  className={`relative block rounded-full px-[7px] py-2 text-[12px] min-[380px]:px-2 transition-colors duration-300 sm:px-4 sm:text-[13px] ${
                     isActive ? "text-(--fg)" : "text-(--muted) hover:text-(--fg)"
                   }`}
                 >

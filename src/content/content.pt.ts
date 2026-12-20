@@ -11,13 +11,15 @@ export const content: Content = {
     ...enSite,
     role: "Engenheiro Frontend Sênior",
     statement:
-      "Construo interfaces onde engenharia, performance e experiência de produto se encontram.",
+      "Desenvolvo interfaces web e me importo com o quanto elas são rápidas e agradáveis de usar.",
     description:
-      "Engenheiro Frontend Sênior com mais de 6 anos de experiência em React, TypeScript e GraphQL — à frente da modernização de frontends, liderando iniciativas técnicas e contribuindo com arquiteturas escaláveis para sistemas críticos de negócio.",
+      "Engenheiro Frontend Sênior com mais de 6 anos de React, TypeScript e GraphQL, hoje no replatform do ecommerce da Wiley. Antes disso, plataformas de health-tech na Solus Saúde.",
     nav: [
       { label: "Projetos", href: "#work" },
+      { label: "Clientes", href: "#client-work" },
       { label: "Experiência", href: "#experience" },
-      { label: "Sobre", href: "#about" },
+      // Escondido abaixo de `sm`, como no inglês.
+      { label: "Sobre", href: "#about", hideOnMobile: true },
       { label: "Contato", href: "#contact" },
     ],
   },
@@ -38,22 +40,22 @@ export const content: Content = {
       index: "01",
       title: "Replatform do ecommerce da Wiley",
       description:
-        "Funcionalidades-chave da nova loja de uma empresa global de publicações, educação e pesquisa — construídas com React, Node e GraphQL.",
+        "Funcionalidades da nova loja online da Wiley, a empresa de publicações, educação e pesquisa, feitas com React, Node e GraphQL.",
       role: "Engenheiro frontend",
       tech: ["React", "Node.js", "GraphQL"],
-      impact: "90% menos custos operacionais e 10% de aumento na receita.",
+      impact: "90% menos custo operacional e 10% mais receita.",
       layout: "full",
       caseStudy: {
         problem:
           "A plataforma de ecommerce legada da Wiley era cara de operar e lenta para evoluir.",
         challenge:
-          "Trocar a plataforma de fluxos de compra críticos para o negócio sem afetar uma loja global em produção.",
+          "Levar os fluxos de compra para uma nova plataforma com a loja global funcionando.",
         decision:
-          "Uma stack moderna com React + Node + GraphQL, com as suítes E2E refatoradas em Cypress e Playwright para manter a migração segura.",
+          "Uma stack com React, Node e GraphQL. Refatorei as suítes E2E em Cypress e Playwright para que cada etapa da migração fosse testada.",
         implementation:
-          "Entreguei funcionalidades-chave da loja, fiz mentoria de Quality Engineers e reduzi o tempo do pipeline de E2E em mais de 60%; ambientes locais em Docker com comandos Make levaram o setup de 1 hora para 20 minutos.",
+          "Entreguei funcionalidades da loja e fui mentor de Quality Engineers. O pipeline de E2E ficou mais de 60% mais rápido, e ambientes Docker com comandos Make reduziram o setup local de 1 hora para 20 minutos.",
         result:
-          "Redução de 90% nos custos operacionais e aumento de 10% na receita.",
+          "O custo operacional caiu 90% e a receita cresceu 10%.",
       },
       placeholder: false,
     },
@@ -62,22 +64,22 @@ export const content: Content = {
       index: "02",
       title: "Plataforma de venda online de planos de saúde",
       description:
-        "Uma experiência de compra de ponta a ponta para planos de saúde na Solus Saúde — da escolha do plano ao pagamento.",
-      role: "Liderei o desenvolvimento",
+        "Compra online de planos de saúde na Solus Saúde, da escolha do plano ao pagamento.",
+      role: "Liderança do desenvolvimento",
       tech: ["React", "TypeScript", "Node.js"],
       impact: "Aumento de 15% nas vendas de planos de saúde.",
       layout: "split",
       caseStudy: {
         problem:
-          "Comprar um plano de saúde dependia de processos de compra lentos e manuais.",
+          "Comprar um plano de saúde envolvia etapas lentas e manuais.",
         challenge:
-          "Desenhar um fluxo de compra confiável o bastante para um produto de saúde regulado — pagamentos incluídos.",
+          "Plano de saúde é um produto regulado, e o fluxo precisava aceitar pagamento com cartão de forma confiável.",
         decision:
-          "Um frontend moderno em React + TypeScript, apoiado por uma nova solução de processamento de cartão de crédito.",
+          "Um frontend em React e TypeScript sobre um novo serviço de processamento de cartão de crédito.",
         implementation:
-          "Liderei o desenvolvimento da plataforma e construí a integração de pagamentos que reduziu os problemas com pagamento em 30%.",
+          "Liderei o desenvolvimento e fiz a integração de pagamentos, que reduziu os problemas com pagamento em 30%.",
         result:
-          "15% mais vendas de planos de saúde e uma experiência de compra mais fluida.",
+          "As vendas de planos subiram 15%, e comprar um ficou mais simples.",
       },
       placeholder: false,
     },
@@ -86,20 +88,20 @@ export const content: Content = {
       index: "03",
       title: "Modernização de uma aplicação web legada",
       description:
-        "Refatoração de uma aplicação legada para uma stack moderna em React + TypeScript — performance, consistência de UI e manutenibilidade.",
+        "Uma aplicação web legada reescrita em React e TypeScript para resolver a performance, a UI inconsistente e o custo de manutenção.",
       role: "Engenheiro fullstack",
       tech: ["React", "TypeScript", "Node.js"],
       impact: "20% mais vendas e 30% menos chamados de suporte.",
       layout: "split-reverse",
       caseStudy: {
         problem:
-          "Uma aplicação web legada prejudicava a performance e a consistência da UI, e sobrecarregava o suporte.",
+          "Uma aplicação web legada era lenta, tinha UI inconsistente e gerava um fluxo constante de chamados de suporte.",
         challenge: "Refatorar em produção enquanto o negócio continuava vendendo.",
         decision:
-          "Migração incremental para React + TypeScript, com a arquitetura de reembolso reconstruída do zero.",
+          "Migrar para React e TypeScript aos poucos e refazer do zero a arquitetura de reembolso.",
         implementation:
-          "Refatorei a aplicação e reconstruí o fluxo de reembolso, eliminando gargalos de performance e aumentando a confiabilidade do sistema em 20%.",
-        result: "Aumento de 20% nas vendas e queda de 30% nos chamados de suporte.",
+          "O novo fluxo de reembolso acabou com os gargalos de performance e deixou o sistema 20% mais confiável.",
+        result: "As vendas subiram 20% e os chamados de suporte caíram 30%.",
       },
       placeholder: false,
     },
@@ -111,14 +113,14 @@ export const content: Content = {
       role: "Engenheiro de Software Frontend",
       period: "2023 — Atual",
       summary:
-        "Replatform do ecommerce de uma líder global em publicações, educação e pesquisa — React, Node e GraphQL em fluxos de compra críticos para o negócio. Remoto.",
+        "Replatform do ecommerce da Wiley, a empresa de publicações, educação e pesquisa. React, Node e GraphQL nos fluxos de compra. Remoto.",
       stack: ["React", "TypeScript", "GraphQL", "Node.js"],
       highlights: [
-        "Contribuí com funcionalidades-chave para o replatform do ecommerce da Wiley (React, Node, GraphQL), reduzindo os custos operacionais em 90% e aumentando a receita em 10%.",
-        "Fiz mentoria de Quality Engineers e refatorei suítes E2E em Cypress e Playwright, reduzindo o tempo de execução do pipeline em mais de 60%.",
-        "Simplifiquei o desenvolvimento local com ambientes Docker e comandos Make customizados — o setup caiu de 1 hora para 20 minutos.",
-        "Liderei a modernização de JavaScript → TypeScript, melhorando a manutenibilidade do código em 20% e aumentando a cobertura de testes unitários com Jest.",
-        "Escrevi Technical Design Documents que guiaram a implementação de três discoveries técnicas bem-sucedidas.",
+        "Entreguei funcionalidades importantes do replatform do ecommerce da Wiley (React, Node, GraphQL). O custo operacional caiu 90% e a receita subiu 10%.",
+        "Fui mentor de Quality Engineers e refatorei suítes E2E em Cypress e Playwright, o que reduziu o tempo do pipeline em mais de 60%.",
+        "Reduzi o setup local de 1 hora para 20 minutos com ambientes Docker e comandos Make próprios.",
+        "Liderei a migração de JavaScript para TypeScript, que melhorou a manutenibilidade do código em 20% e aumentou a cobertura de testes unitários com Jest.",
+        "Escrevi os Technical Design Documents que guiaram a implementação de três discoveries técnicas bem-sucedidas.",
       ],
     },
     {
@@ -126,13 +128,13 @@ export const content: Content = {
       role: "Engenheiro de Software Fullstack",
       period: "2021 — 2023",
       summary:
-        "Health-tech em Londrina: plataforma de vendas, pagamentos e modernização de sistemas críticos para operadoras de planos de saúde.",
+        "Health-tech de Londrina que desenvolve sistemas para operadoras de planos de saúde. Trabalhei na plataforma de vendas, em pagamentos e na modernização de sistemas legados.",
       stack: ["React", "TypeScript", "Node.js", "Delphi"],
       highlights: [
-        "Liderei o desenvolvimento de uma plataforma de venda online de planos de saúde, melhorando a experiência de compra — aumento de 15% nas vendas.",
-        "Refatorei uma aplicação web legada para uma stack moderna em React + TypeScript: 20% mais vendas e 30% menos chamados de suporte.",
-        "Desenvolvi uma nova solução de processamento de cartão de crédito, reduzindo os problemas com pagamento em 30%.",
-        "Reconstruí a arquitetura de reembolso, eliminando gargalos de performance e aumentando a confiabilidade em 20%.",
+        "Liderei o desenvolvimento de uma plataforma de venda online de planos de saúde. As vendas subiram 15%.",
+        "Reescrevi uma aplicação web legada em React e TypeScript: 20% mais vendas e 30% menos chamados de suporte.",
+        "Desenvolvi um novo serviço de processamento de cartão de crédito, que reduziu os problemas com pagamento em 30%.",
+        "Refiz a arquitetura de reembolso, o que acabou com gargalos de performance e aumentou a confiabilidade em 20%.",
       ],
     },
     {
@@ -140,11 +142,11 @@ export const content: Content = {
       role: "Desenvolvedor Frontend · Estágio",
       period: "2020",
       summary:
-        "Estágio no departamento de TI, desenvolvendo aplicações web e mobile para uso acadêmico e institucional em Londrina.",
+        "Estágio no departamento de TI, com aplicações web e mobile para uso acadêmico e institucional em Londrina.",
       stack: ["React", "Spring Boot"],
       highlights: [
-        "Modernizei um sistema legado de votação eletrônica — de Class Components para Functional Components com React Hooks, melhorando a manutenibilidade.",
-        "Aumentei em 75% a eficiência do processamento de dados ao automatizar a importação de candidatos com Spring Boot, substituindo o upload de CSV.",
+        "Migrei um sistema legado de votação eletrônica de class components para function components com React Hooks, o que facilitou a manutenção.",
+        "Automatizei a importação de candidatos com Spring Boot no lugar do upload de CSV, e o processamento de dados ficou 75% mais eficiente.",
       ],
     },
   ],
@@ -169,10 +171,10 @@ export const content: Content = {
   ],
 
   about: {
-    lead: "Me importo com a parte do software que as pessoas de fato tocam.",
+    lead: "Me importo com a parte do software que as pessoas usam de verdade.",
     body: [
-      "Engenheiro frontend sênior com mais de 6 anos em React, TypeScript e GraphQL — à frente da modernização de frontends, liderando iniciativas técnicas e entregando arquiteturas escaláveis para sistemas críticos de negócio.",
-      "Fora do código, organizo meetups de tecnologia no Google Developers Group Londrina, ajudando desenvolvedores locais a compartilhar conhecimento.",
+      "Trabalho há mais de 6 anos com React, TypeScript e GraphQL, quase sempre modernizando frontends antigos e liderando a parte técnica de projetos dos quais as empresas dependem.",
+      "Também organizo os meetups do GDG Londrina e desenvolvo sites para empresas locais.",
     ],
     facts: [
       {
@@ -200,7 +202,7 @@ export const content: Content = {
       cta: "Ver projetos",
       contact: "Fale comigo",
       currently: "Atualmente",
-      basedIn: "Localização",
+      basedIn: "Onde estou",
       lens: "lente decorativa",
     },
     work: {
