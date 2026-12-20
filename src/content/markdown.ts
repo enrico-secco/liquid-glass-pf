@@ -92,7 +92,7 @@ export function portfolioMarkdown(): string {
     "",
     "## Contact",
     "",
-    `Open to conversations about frontend engineering roles and projects — reach out at ${site.email}.`,
+    `I'm open to frontend engineering roles and projects. Email me at ${site.email}.`,
     ""
   );
 

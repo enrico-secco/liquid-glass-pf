@@ -30,14 +30,14 @@ export const site = {
   name: "Enrico Secco",
   role: "Senior Frontend Engineer",
   statement:
-    "Building interfaces where engineering, performance and product experience meet.",
+    "I build web interfaces, and I care how fast they load and how they feel to use.",
   email: "enricoluizsecco@gmail.com",
   // Production domain — sitemap, robots, canonical and Open Graph derive from it.
   url: "https://enricosecco.com",
   // Public CV (PDF) — linked in the footer, sitemap, llms.txt and cv.md.
   cv: "/enrico-secco-cv.pdf",
   description:
-    "Senior Frontend Engineer with 6+ years of experience in React, TypeScript and GraphQL — driving frontend modernization, leading technical initiatives and contributing to scalable architectures for business-critical systems.",
+    "Senior Frontend Engineer with 6+ years of React, TypeScript and GraphQL, currently on Wiley's ecommerce replatform. Before that, health-tech platforms at Solus Saúde.",
   nav: [
     { label: "Work", href: "#work" },
     { label: "Experience", href: "#experience" },
@@ -66,7 +66,7 @@ export const projects: Project[] = [
     index: "01",
     title: "Wiley ecommerce replatform",
     description:
-      "Key features of the new storefront behind a global publishing, education and research business — built with React, Node and GraphQL.",
+      "Features for the new storefront of Wiley, the publishing, education and research company, built with React, Node and GraphQL.",
     role: "Frontend engineer",
     tech: ["React", "Node.js", "GraphQL"],
     impact: "90% lower operational costs and 10% revenue growth.",
@@ -75,13 +75,13 @@ export const projects: Project[] = [
       problem:
         "Wiley's legacy ecommerce platform was expensive to operate and slow to evolve.",
       challenge:
-        "Replatforming business-critical purchase flows without disrupting a live global storefront.",
+        "Moving the purchase flows to a new platform while the global store stayed open.",
       decision:
-        "A modern React + Node + GraphQL stack, with the E2E suites refactored in Cypress and Playwright to keep the migration safe.",
+        "A React, Node and GraphQL stack. I refactored the E2E suites in Cypress and Playwright so every step of the migration was tested.",
       implementation:
-        "Delivered key storefront features, mentored Quality Engineers and cut E2E pipeline time by over 60%; local Docker environments with Make commands took setup from 1 hour to 20 minutes.",
+        "I shipped storefront features and mentored Quality Engineers. The E2E pipeline got over 60% faster, and Docker environments with Make commands cut local setup from 1 hour to 20 minutes.",
       result:
-        "90% reduction in operational costs and 10% increase in revenue.",
+        "Operational costs dropped 90% and revenue grew 10%.",
     },
     placeholder: false,
   },
@@ -90,21 +90,21 @@ export const projects: Project[] = [
     index: "02",
     title: "Online health plan sales platform",
     description:
-      "An end-to-end purchase experience for health plans at Solus Saúde — from browsing to payment.",
+      "Buying a health plan online at Solus Saúde, from choosing the plan to paying for it.",
     role: "Led development",
     tech: ["React", "TypeScript", "Node.js"],
     impact: "15% increase in health plan sales.",
     layout: "split",
     caseStudy: {
       problem:
-        "Buying a health plan depended on slow, manual purchase processes.",
+        "Buying a health plan meant slow, manual steps.",
       challenge:
-        "Designing a purchase flow reliable enough for a regulated health product — payments included.",
+        "Health plans are regulated, and the flow had to take card payments reliably.",
       decision:
-        "A modern React + TypeScript front end backed by a new credit card processing solution.",
+        "A React and TypeScript front end on top of a new credit card processing service.",
       implementation:
-        "Led development of the platform and built the payments integration that reduced payment issues by 30%.",
-      result: "15% more health plan sales and a smoother purchase experience.",
+        "I led development and built the payments integration, which cut payment issues by 30%.",
+      result: "Health plan sales went up 15%, and buying one got simpler.",
     },
     placeholder: false,
   },
@@ -113,20 +113,20 @@ export const projects: Project[] = [
     index: "03",
     title: "Legacy web app modernization",
     description:
-      "Refactor of a legacy application into a modern React + TypeScript stack — performance, UI consistency and maintainability.",
+      "A legacy web app rewritten in React and TypeScript to fix its performance, its inconsistent UI and the cost of maintaining it.",
     role: "Fullstack engineer",
     tech: ["React", "TypeScript", "Node.js"],
     impact: "20% more sales and 30% fewer support tickets.",
     layout: "split-reverse",
     caseStudy: {
       problem:
-        "A legacy web application was dragging down performance, UI consistency and support load.",
+        "A legacy web app was slow, its UI was inconsistent, and it generated a steady stream of support tickets.",
       challenge: "Refactoring in production while the business kept selling.",
       decision:
-        "Incremental migration to React + TypeScript, with the reimbursement architecture rebuilt from the ground up.",
+        "Migrate to React and TypeScript piece by piece, and rebuild the reimbursement architecture from scratch.",
       implementation:
-        "Refactored the application and rebuilt the reimbursement flow, eliminating performance bottlenecks and increasing system reliability by 20%.",
-      result: "20% increase in sales and a 30% drop in support tickets.",
+        "The new reimbursement flow removed the performance bottlenecks and made the system 20% more reliable.",
+      result: "Sales went up 20% and support tickets dropped 30%.",
     },
     placeholder: false,
   },
@@ -138,12 +138,12 @@ export const experience = [
     role: "Frontend Software Engineer",
     period: "2023 — Present",
     summary:
-      "Ecommerce replatform for a global leader in publishing, education and research — React, Node and GraphQL on business-critical purchase flows. Remote.",
+      "Ecommerce replatform at Wiley, the publishing, education and research company. React, Node and GraphQL on the purchase flows. Remote.",
     stack: ["React", "TypeScript", "GraphQL", "Node.js"],
     highlights: [
       "Contributed key features to Wiley's ecommerce replatform (React, Node, GraphQL), cutting operational costs by 90% and increasing revenue by 10%.",
       "Mentored Quality Engineers and refactored E2E suites in Cypress and Playwright, reducing pipeline execution time by over 60%.",
-      "Streamlined local development with Docker environments and custom Make commands — setup went from 1 hour to 20 minutes.",
+      "Cut local setup from 1 hour to 20 minutes with Docker environments and custom Make commands.",
       "Led a JavaScript → TypeScript modernization, improving code maintainability by 20% and raising unit test coverage with Jest.",
       "Authored Technical Design Documents guiding the implementation of three successful technical discoveries.",
     ],
@@ -153,10 +153,10 @@ export const experience = [
     role: "Fullstack Software Engineer",
     period: "2021 — 2023",
     summary:
-      "Health-tech in Londrina: sales platform, payments and the modernization of business-critical systems for health plan operators.",
+      "Health-tech company in Londrina that builds systems for health plan operators. I worked on the sales platform, payments and legacy modernization.",
     stack: ["React", "TypeScript", "Node.js", "Delphi"],
     highlights: [
-      "Led the development of an online health plan sales platform, improving the purchase experience — 15% increase in sales.",
+      "Led the development of an online health plan sales platform. Sales went up 15%.",
       "Refactored a legacy web application into a modern React + TypeScript stack: 20% more sales and 30% fewer support tickets.",
       "Developed a new credit card processing solution, reducing payment issues by 30%.",
       "Rebuilt the reimbursement architecture, eliminating performance bottlenecks and increasing reliability by 20%.",
@@ -170,7 +170,7 @@ export const experience = [
       "IT department internship building web and mobile applications for academic and institutional use in Londrina.",
     stack: ["React", "Spring Boot"],
     highlights: [
-      "Modernized a legacy electronic voting system — Class Components to Functional Components with React Hooks, improving maintainability.",
+      "Moved a legacy electronic voting system from class components to function components with React Hooks, which made it easier to maintain.",
       "Increased data processing efficiency by 75% by automating the candidate import process with Spring Boot, replacing CSV uploads.",
     ],
   },
@@ -198,8 +198,8 @@ export const engineering = [
 export const about = {
   lead: "I care about the part of software people actually touch.",
   body: [
-    "Senior frontend engineer with 6+ years across React, TypeScript and GraphQL — driving frontend modernization, leading technical initiatives and shipping scalable architectures for business-critical systems.",
-    "Away from the codebase, I organize tech meetups for Google Developers Group Londrina, helping local developers share knowledge.",
+    "I've spent 6+ years on React, TypeScript and GraphQL, mostly modernizing old frontends and leading the technical side of projects companies depend on.",
+    "I also organize the GDG Londrina meetups, and I build sites for local businesses, including my dad's vehicle paperwork office.",
   ],
   facts: [
     {
