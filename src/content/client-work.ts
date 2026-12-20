@@ -66,7 +66,6 @@ export const clientWorkCopy = {
     "I designed and built these two sites for businesses in Londrina. One of them is my dad's office. Both are live.",
   readCaseStudy: "Read case study",
   visitSite: "Visit site",
-  live: "Live",
   backToWork: "Back to work",
   nextProject: "Next project",
   meta: { client: "Client", year: "Year", role: "Role", type: "Type", site: "Live site" },

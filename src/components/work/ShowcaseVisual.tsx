@@ -52,18 +52,8 @@ export default function ShowcaseVisual({
         <PhoneFrame shot={project.cover.mobile} sizes="190px" />
       </div>
 
-      {/* Glass over the product. The live chip sits in the lower corner
-          away from the phone (the top of a site is its logo and nav)… */}
-      <span
-        className={`glass on-shot absolute bottom-14 flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] sm:bottom-16 ${
-          phoneSide === "right" ? "left-4" : "right-4"
-        }`}
-      >
-        {copy.live}
-        <span className="opacity-60">· {project.year}</span>
-      </span>
-
-      {/* …and the case-study control materializes mid-frame on hover / focus */}
+      {/* Glass over the product: the case-study control materializes
+          mid-frame on hover / focus */}
       <span
         aria-hidden
         className="glass on-shot absolute left-1/2 top-[calc(50%-1.25rem)] -translate-x-1/2 -translate-y-1/2 scale-95 whitespace-nowrap rounded-full px-5 py-2.5 text-[13px] opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
