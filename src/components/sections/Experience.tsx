@@ -27,16 +27,16 @@ function RoleBlock({
   const reduced = useReducedMotion();
   const focused = useInView(ref, { margin: "-35% 0px -45% 0px" });
   const [open, setOpen] = useState(false);
-  const active = reduced || open ? true : focused;
+  // The title's class is rendered on the server, where useReducedMotion()
+  // is null: reduced motion keeps every title lit through CSS instead.
+  const lit = open || focused;
   const panelId = `highlights-${role.company.replace(/[^a-zA-Z]+/g, "-")}`;
 
   return (
-    <motion.div
-      ref={ref}
-      className="border-t border-white/8 transition-opacity duration-500 hover:opacity-100!"
-      animate={{ opacity: active ? 1 : 0.35 }}
-      transition={{ duration: 0.6, ease: [...EASE] }}
-    >
+    // The row in focus is lit by its title: out of focus the title steps
+    // down to the muted colour (still 5:1) instead of the whole row fading,
+    // which left the role, period and summary below readable contrast.
+    <div ref={ref} className="border-t border-white/8">
       <button
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
@@ -45,7 +45,12 @@ function RoleBlock({
         className="group grid w-full gap-2 py-10 text-left lg:grid-cols-12 lg:gap-8 lg:py-14"
       >
         <div className="flex items-start justify-between gap-4 lg:col-span-6 lg:block">
-          <h3 className="text-[clamp(1.5rem,3vw,2.5rem)] font-medium tracking-[-0.02em]">
+          <h3
+            className={`text-[clamp(1.5rem,3vw,2.5rem)] font-medium tracking-[-0.02em] transition-colors duration-500 group-hover:text-(--fg) ${
+              lit ? "text-(--fg)" : "text-(--muted) motion-reduce:text-(--fg)"
+            }`}
+            style={{ transitionTimingFunction: "var(--ease)" }}
+          >
             {role.company}
           </h3>
           {/* Expand affordance — glass chip, rotates to × when open */}
@@ -116,7 +121,7 @@ function RoleBlock({
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   );
 }
 

@@ -49,7 +49,7 @@ function MemphisSwatch() {
       />
       <span
         className="absolute bottom-[9px] right-[7px] h-2 w-2 rounded-full"
-        style={{ background: "#ff5d4d" }}
+        style={{ background: "#f2503f" }}
       />
       <span
         className="absolute left-[7px] top-[7px] h-[5px] w-[5px]"

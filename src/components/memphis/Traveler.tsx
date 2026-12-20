@@ -30,7 +30,7 @@ export default function Traveler() {
   const background = useTransform(
     p,
     [0, 0.3, 0.62, 1],
-    ["#ff5d4d", "#2b5cff", "#ff5d4d", "#ffc531"]
+    ["#f2503f", "#2b5cff", "#f2503f", "#ffc531"]
   );
 
   return (
