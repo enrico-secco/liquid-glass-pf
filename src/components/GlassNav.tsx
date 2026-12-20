@@ -2,7 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { site } from "@/content/content";
+import {
+  getContent,
+  localeMeta,
+  localizedPath,
+  type Locale,
+} from "@/content/i18n";
 import { EASE } from "@/components/primitives/Reveal";
 
 const SPRING = { type: "spring" as const, stiffness: 260, damping: 26, mass: 1 };
@@ -12,8 +17,18 @@ const SPRING = { type: "spring" as const, stiffness: 260, damping: 26, mass: 1 }
  * edges; adapts almost imperceptibly on scroll (denser glass, stronger
  * shadow, slight shrink). The active-link indicator is a glass droplet
  * that slides between items on a spring via a shared layoutId.
+ * The trailing EN/PT link leads to the same variant in the other language.
  */
-export default function GlassNav() {
+export default function GlassNav({
+  lang,
+  variant,
+}: {
+  lang: Locale;
+  variant: "glass" | "memphis";
+}) {
+  const { site, ui } = getContent(lang);
+  const other: Locale = lang === "en" ? "pt" : "en";
+  const otherHref = localizedPath(other, variant === "glass" ? "/" : "/memphis");
   const reduced = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("");
@@ -41,7 +56,7 @@ export default function GlassNav() {
     );
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
-  }, []);
+  }, [site.nav]);
 
   return (
     <motion.header
@@ -51,7 +66,7 @@ export default function GlassNav() {
       transition={{ duration: 0.8, delay: 0.5, ease: [...EASE] }}
     >
       <motion.nav
-        className="glass flex items-center gap-1 rounded-full py-1.5 pl-4 pr-1.5 sm:pl-5"
+        className="glass flex items-center gap-0.5 rounded-full py-1.5 pl-3.5 pr-1.5 min-[380px]:pl-4 sm:gap-1 sm:pl-5"
         animate={{ scale: scrolled ? 0.96 : 1 }}
         transition={SPRING}
         style={{
@@ -95,7 +110,7 @@ export default function GlassNav() {
                 )}
                 <a
                   href={item.href}
-                  className={`relative block rounded-full px-2.5 py-2 text-[12.5px] transition-colors duration-300 sm:px-4 sm:text-[13px] ${
+                  className={`relative block rounded-full px-[7px] py-2 text-[12px] min-[380px]:px-2 transition-colors duration-300 sm:px-4 sm:text-[13px] ${
                     isActive ? "text-(--fg)" : "text-(--muted) hover:text-(--fg)"
                   }`}
                 >
@@ -105,6 +120,24 @@ export default function GlassNav() {
             );
           })}
         </ul>
+
+        <span aria-hidden className="mx-0.5 h-4 w-px bg-(--faint) opacity-40 sm:mx-1" />
+        {/* Other root layout → a full page load either way, so a plain
+            anchor; the section hash carries over when there is one. */}
+        <a
+          href={otherHref}
+          hrefLang={localeMeta[other].htmlLang}
+          lang={localeMeta[other].htmlLang}
+          aria-label={ui.language.switchLabel}
+          title={ui.language.switchLabel}
+          onClick={(e) => {
+            // Followed by the browser after this handler runs.
+            e.currentTarget.href = `${otherHref}${window.location.hash}`;
+          }}
+          className="block rounded-full px-2 py-2 font-mono text-[11px] tracking-[0.12em] text-(--muted) transition-colors duration-300 hover:text-(--fg) sm:px-3"
+        >
+          {ui.language.switchTo}
+        </a>
       </motion.nav>
     </motion.header>
   );

@@ -12,23 +12,34 @@ import { BrowserShot, PhoneFrame } from "@/components/work/Frames";
 import {
   backToWorkHref,
   caseStudyHref,
-  clientProjects,
-  clientWorkCopy,
+  getClientWork,
   type CaseStudyVariant,
   type ClientProject,
   type Feature,
 } from "@/content/client-work";
 import { site } from "@/content/content";
+import {
+  getContent,
+  languageAlternates,
+  localeMeta,
+  localizedPath,
+  type Locale,
+  type PagePath,
+} from "@/content/i18n";
 
 /**
  * Case study for a live client site, shared by both worlds:
  *   /work/<slug>          — Variant A, the dark editorial room
  *   /memphis/work/<slug>  — Variant B, the same page inside Neo-Memphis
+ * and the same two under /pt for Portuguese.
  * Same content and structure; the variant only changes the treatment
  * (tokens via the .memphis scope, frame offset colors, geometry).
  */
 
-type V = { variant: CaseStudyVariant };
+type V = { variant: CaseStudyVariant; lang: Locale };
+
+const casePath = (slug: string, variant: CaseStudyVariant): PagePath =>
+  variant === "memphis" ? `/memphis/work/${slug}` : `/work/${slug}`;
 
 const LABEL = "font-mono text-[11px] uppercase tracking-[0.18em] text-(--faint)";
 
@@ -56,38 +67,48 @@ const phoneShadow = (variant: CaseStudyVariant, i: number): CSSProperties | unde
 export function caseStudyMetadata(
   project: ClientProject | undefined,
   variant: CaseStudyVariant,
+  lang: Locale,
 ): Metadata {
   if (!project) return {};
-  const url = caseStudyHref(project.slug, variant);
+  const { copy } = getClientWork(lang);
+  const url = caseStudyHref(project.slug, variant, lang);
+  const other: Locale = lang === "en" ? "pt" : "en";
   return {
-    title: `${project.client} — case study${variant === "memphis" ? " · Neo-Memphis" : ""}`,
+    title: `${project.client} — ${copy.caseStudy}${variant === "memphis" ? " · Neo-Memphis" : ""}`,
     description: project.summary,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      languages: languageAlternates(casePath(project.slug, variant)),
+    },
     openGraph: {
       title: `${project.title} · ${site.name}`,
       description: project.summary,
       url,
       type: "article",
+      locale: localeMeta[lang].ogLocale,
+      alternateLocale: [localeMeta[other].ogLocale],
     },
   };
 }
 
-function Header({ project, variant }: { project: ClientProject } & V) {
-  const copy = clientWorkCopy;
+function Header({ project, variant, lang }: { project: ClientProject } & V) {
+  const { copy } = getClientWork(lang);
+  const { ui } = getContent(lang);
+  const other: Locale = lang === "en" ? "pt" : "en";
   return (
     <header className="fixed inset-x-0 top-4 z-40 flex justify-center px-4">
-      <nav className="glass flex items-center gap-1 rounded-full py-1.5 pl-5 pr-1.5">
+      <nav className="glass flex items-center gap-0.5 rounded-full py-1.5 pl-4 pr-1.5 sm:gap-1 sm:pl-5">
         <Link
-          href={variant === "memphis" ? "/memphis" : "/"}
-          className="mr-3 text-sm font-medium tracking-tight"
+          href={localizedPath(lang, variant === "memphis" ? "/memphis" : "/")}
+          className="mr-2 text-sm font-medium tracking-tight sm:mr-3"
           aria-label={site.name}
         >
           {site.name.split(" ").map((w) => w[0]).join("")}
           <span className="text-(--accent)">.</span>
         </Link>
         <a
-          href={backToWorkHref(variant)}
-          className="rounded-full px-3.5 py-2 text-[13px] text-(--muted) transition-colors duration-300 hover:text-(--fg) sm:px-4"
+          href={backToWorkHref(variant, lang)}
+          className="whitespace-nowrap rounded-full px-2.5 py-2 text-[12.5px] text-(--muted) transition-colors duration-300 hover:text-(--fg) sm:px-4 sm:text-[13px]"
         >
           <span aria-hidden>← </span>
           {copy.backToWork}
@@ -96,19 +117,31 @@ function Header({ project, variant }: { project: ClientProject } & V) {
           href={project.url}
           target="_blank"
           rel="noopener"
-          className={`rounded-full px-3.5 py-2 text-[13px] transition-colors duration-300 sm:px-4 ${
+          className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[12.5px] transition-colors duration-300 sm:px-4 sm:text-[13px] ${
             variant === "memphis" ? "bg-(--fg)/6 hover:bg-(--fg)/10" : "bg-white/8 hover:bg-white/12"
           }`}
         >
           {copy.visitSite} <span aria-hidden className="text-(--accent)">↗</span>
+        </a>
+        <span aria-hidden className="mx-0.5 h-4 w-px bg-(--faint) opacity-40 sm:mx-1" />
+        {/* The other language is another root layout: a plain anchor. */}
+        <a
+          href={caseStudyHref(project.slug, variant, other)}
+          hrefLang={localeMeta[other].htmlLang}
+          lang={localeMeta[other].htmlLang}
+          aria-label={ui.language.switchLabel}
+          title={ui.language.switchLabel}
+          className="block rounded-full px-2 py-2 font-mono text-[11px] tracking-[0.12em] text-(--muted) transition-colors duration-300 hover:text-(--fg) sm:px-3"
+        >
+          {ui.language.switchTo}
         </a>
       </nav>
     </header>
   );
 }
 
-function Hero({ project, variant }: { project: ClientProject } & V) {
-  const copy = clientWorkCopy;
+function Hero({ project, variant, lang }: { project: ClientProject } & V) {
+  const { copy } = getClientWork(lang);
   const memphis = variant === "memphis";
   const meta = [
     [copy.meta.client, project.client],
@@ -155,7 +188,15 @@ function Hero({ project, variant }: { project: ClientProject } & V) {
           )}
           <div className="relative">
             {project.livePreview ? (
-              <LivePreview project={project} />
+              <LivePreview
+                project={project}
+                labels={{
+                  open: copy.livePreview.open,
+                  hint: copy.livePreview.hint,
+                  close: copy.livePreview.close,
+                  frameTitle: copy.livePreview.frameTitle(project.domain),
+                }}
+              />
             ) : (
               <BrowserShot
                 shot={project.cover.desktop}
@@ -242,8 +283,8 @@ function Stats({ project, variant }: { project: ClientProject } & V) {
   );
 }
 
-function Context({ project }: { project: ClientProject }) {
-  const copy = clientWorkCopy;
+function Context({ project, lang }: { project: ClientProject; lang: Locale }) {
+  const { copy } = getClientWork(lang);
   return (
     <section className="px-6 pt-28 sm:px-12 lg:px-24 lg:pt-40">
       <Reveal className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-12">
@@ -395,8 +436,8 @@ function FeatureBlock({
   );
 }
 
-function Features({ project, variant }: { project: ClientProject } & V) {
-  const copy = clientWorkCopy;
+function Features({ project, variant, lang }: { project: ClientProject } & V) {
+  const { copy } = getClientWork(lang);
   let visualIndex = 0;
   return (
     <section className="px-6 pt-28 sm:px-12 lg:px-24 lg:pt-40">
@@ -415,6 +456,7 @@ function Features({ project, variant }: { project: ClientProject } & V) {
                 index={index}
                 domain={project.domain}
                 variant={variant}
+                lang={lang}
               />
             );
           })}
@@ -424,8 +466,8 @@ function Features({ project, variant }: { project: ClientProject } & V) {
   );
 }
 
-function Architecture({ project, variant }: { project: ClientProject } & V) {
-  const copy = clientWorkCopy;
+function Architecture({ project, variant, lang }: { project: ClientProject } & V) {
+  const { copy } = getClientWork(lang);
   const rule = RULE[variant];
   return (
     <section className="px-6 pt-28 sm:px-12 lg:px-24 lg:pt-40">
@@ -463,8 +505,8 @@ function Architecture({ project, variant }: { project: ClientProject } & V) {
   );
 }
 
-function Phones({ project, variant }: { project: ClientProject } & V) {
-  const copy = clientWorkCopy;
+function Phones({ project, variant, lang }: { project: ClientProject } & V) {
+  const { copy } = getClientWork(lang);
   if (project.phones.length < 2) return null;
   return (
     <section className="pt-28 lg:pt-40">
@@ -495,11 +537,12 @@ function Phones({ project, variant }: { project: ClientProject } & V) {
   );
 }
 
-function NextProject({ project, variant }: { project: ClientProject } & V) {
-  const copy = clientWorkCopy;
+function NextProject({ project, variant, lang }: { project: ClientProject } & V) {
+  const { copy } = getClientWork(lang);
   const memphis = variant === "memphis";
-  const i = clientProjects.findIndex((p) => p.slug === project.slug);
-  const next = clientProjects[(i + 1) % clientProjects.length];
+  const { projects } = getClientWork(lang);
+  const i = projects.findIndex((p) => p.slug === project.slug);
+  const next = projects[(i + 1) % projects.length];
   return (
     <section className="px-6 pb-24 pt-32 sm:px-12 lg:px-24 lg:pt-44">
       <div
@@ -510,7 +553,7 @@ function NextProject({ project, variant }: { project: ClientProject } & V) {
         {memphis && (
           <Semi size={170} color="var(--m-yellow)" className="m-drift absolute -top-24 right-[6%] hidden rotate-[16deg] sm:block" />
         )}
-        <Link href={caseStudyHref(next.slug, variant)} className="group relative block">
+        <Link href={caseStudyHref(next.slug, variant, lang)} className="group relative block">
           <p className={LABEL}>{copy.nextProject}</p>
           <p
             className={`mt-4 text-[clamp(2rem,5vw,3.8rem)] leading-[1.05] tracking-[-0.03em] transition-colors duration-500 group-hover:text-(--accent) ${
@@ -522,7 +565,7 @@ function NextProject({ project, variant }: { project: ClientProject } & V) {
           <p className="mt-3 max-w-xl text-(--muted)">{next.summary}</p>
         </Link>
         <div className="mt-16 flex flex-wrap items-center justify-between gap-4 text-[13px] text-(--muted)">
-          <a href={backToWorkHref(variant)} className="transition-colors duration-300 hover:text-(--fg)">
+          <a href={backToWorkHref(variant, lang)} className="transition-colors duration-300 hover:text-(--fg)">
             <span aria-hidden>← </span>
             {copy.backToWork}
           </a>
@@ -536,25 +579,28 @@ function NextProject({ project, variant }: { project: ClientProject } & V) {
 }
 
 /** meta → stats → context → what was built → architecture → phones → next. */
-export default function CaseStudy({ project, variant }: { project: ClientProject } & V) {
+export default function CaseStudy({ project, variant, lang }: { project: ClientProject } & V) {
   const body = (
     <>
-      <Header project={project} variant={variant} />
-      {/* Memphis: content sits above the fixed Environment layer */}
-      <main className={variant === "memphis" ? "relative z-10" : undefined}>
-        <Hero project={project} variant={variant} />
-        <Stats project={project} variant={variant} />
-        <Context project={project} />
-        <Features project={project} variant={variant} />
-        <Architecture project={project} variant={variant} />
-        <Phones project={project} variant={variant} />
-        <NextProject project={project} variant={variant} />
+      <Header project={project} variant={variant} lang={lang} />
+      {/* Memphis: content sits above the fixed Environment layer. The x clip
+          keeps offset frames and phones at the edge from adding a sideways
+          scroll on narrow phones (clip, unlike hidden, keeps sticky working). */}
+      <main className={variant === "memphis" ? "relative z-10 overflow-x-clip" : "overflow-x-clip"}>
+        <Hero project={project} variant={variant} lang={lang} />
+        <Stats project={project} variant={variant} lang={lang} />
+        <Context project={project} lang={lang} />
+        <Features project={project} variant={variant} lang={lang} />
+        <Architecture project={project} variant={variant} lang={lang} />
+        <Phones project={project} variant={variant} lang={lang} />
+        <NextProject project={project} variant={variant} lang={lang} />
       </main>
       <VariantSwitch
+        lang={lang}
         current={variant}
         hrefs={{
-          glass: caseStudyHref(project.slug, "glass"),
-          memphis: caseStudyHref(project.slug, "memphis"),
+          glass: caseStudyHref(project.slug, "glass", lang),
+          memphis: caseStudyHref(project.slug, "memphis", lang),
         }}
       />
     </>

@@ -7,7 +7,7 @@ import {
   useInView,
   useReducedMotion,
 } from "motion/react";
-import { experience } from "@/content/content";
+import { getContent, type Content, type Locale } from "@/content/i18n";
 import SectionHeading from "@/components/sections/SectionHeading";
 import { EASE } from "@/components/primitives/Reveal";
 
@@ -16,7 +16,13 @@ import { EASE } from "@/components/primitives/Reveal";
  * viewport is emphasized; the others stay quiet. Each block expands to
  * reveal CV-grade highlights inside a shallow glass panel.
  */
-function RoleBlock({ role }: { role: (typeof experience)[number] }) {
+function RoleBlock({
+  role,
+  ui,
+}: {
+  role: Content["experience"][number];
+  ui: Content["ui"];
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const focused = useInView(ref, { margin: "-35% 0px -45% 0px" });
@@ -35,7 +41,7 @@ function RoleBlock({ role }: { role: (typeof experience)[number] }) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={panelId}
-        data-cursor={open ? "Close" : "Highlights →"}
+        data-cursor={open ? ui.experience.cursorClose : ui.experience.cursorOpen}
         className="group grid w-full gap-2 py-10 text-left lg:grid-cols-12 lg:gap-8 lg:py-14"
       >
         <div className="flex items-start justify-between gap-4 lg:col-span-6 lg:block">
@@ -86,7 +92,7 @@ function RoleBlock({ role }: { role: (typeof experience)[number] }) {
               style={{ borderRadius: "var(--radius-card)" }}
             >
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-(--faint)">
-                Key contributions
+                {ui.experience.keyContributions}
               </p>
               <ul className="mt-6 grid gap-x-12 gap-y-4 lg:grid-cols-2">
                 {role.highlights.map((item) => (
@@ -114,14 +120,15 @@ function RoleBlock({ role }: { role: (typeof experience)[number] }) {
   );
 }
 
-export default function Experience() {
+export default function Experience({ lang }: { lang: Locale }) {
+  const { experience, ui } = getContent(lang);
   return (
     <section id="experience" className="px-6 py-32 sm:px-12 lg:px-24 lg:py-44">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading index="04" title="Experience" />
+        <SectionHeading index="04" title={ui.sections.experience} />
         <div className="mt-16 border-b border-white/8">
           {experience.map((role) => (
-            <RoleBlock key={role.company} role={role} />
+            <RoleBlock key={role.company} role={role} ui={ui} />
           ))}
         </div>
       </div>

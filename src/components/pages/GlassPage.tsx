@@ -8,22 +8,24 @@ import Engineering from "@/components/sections/Engineering";
 import Experience from "@/components/sections/Experience";
 import About from "@/components/sections/About";
 import Contact from "@/components/sections/Contact";
+import type { Locale } from "@/content/i18n";
 
-export default function Home() {
+/** Variant A — the dark editorial room. Rendered at `/` and `/pt`. */
+export default function GlassPage({ lang }: { lang: Locale }) {
   return (
     <>
       <AmbientLight />
-      <GlassNav />
+      <GlassNav lang={lang} variant="glass" />
       <main>
-        <Hero />
-        <Work />
-        <ClientWork />
-        <Engineering />
-        <Experience />
-        <About />
-        <Contact />
+        <Hero lang={lang} />
+        <Work lang={lang} />
+        <ClientWork lang={lang} />
+        <Engineering lang={lang} />
+        <Experience lang={lang} />
+        <About lang={lang} />
+        <Contact lang={lang} />
       </main>
-      <VariantSwitch current="glass" />
+      <VariantSwitch lang={lang} current="glass" />
     </>
   );
 }

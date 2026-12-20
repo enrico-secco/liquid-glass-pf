@@ -77,14 +77,20 @@ npm run dev     # http://localhost:3000
 npm run build   # static production build
 ```
 
-All content (projects, experience, skills, links) lives in a single typed module:
+All content (projects, experience, skills, links, UI labels) lives in a single typed module:
 [`src/content/content.ts`](src/content/content.ts) — no strings inside components.
+
+The site is bilingual: English at `/` and `/memphis`, Brazilian Portuguese at `/pt` and
+`/pt/memphis`. The pt-BR copy lives in [`src/content/content.pt.ts`](src/content/content.pt.ts),
+typed against the English module ([`src/content/i18n.ts`](src/content/i18n.ts)), so a missing
+key fails the build. Each locale has its own root layout (`app/(en)` and `app/pt`) for a
+correct `<html lang>` in fully static HTML, with hreflang alternates on every page.
 
 ## Project structure
 
 ```
 src/
-  app/               routes (/ and /memphis), tokens (globals.css), SEO (robots, sitemap)
+  app/               routes ((en) → / and /memphis, pt → /pt and /pt/memphis), tokens (globals.css), SEO (robots, sitemap)
   content/           single source of truth for all portfolio content
   components/
     primitives/      GlassSurface · MagneticButton · Reveal

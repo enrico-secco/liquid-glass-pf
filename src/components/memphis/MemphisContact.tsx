@@ -1,4 +1,4 @@
-import { site } from "@/content/content";
+import { getContent, type Locale } from "@/content/i18n";
 import Reveal from "@/components/primitives/Reveal";
 import GlassSurface from "@/components/primitives/GlassSurface";
 import MagneticButton from "@/components/primitives/MagneticButton";
@@ -9,7 +9,9 @@ import { Circle, Squiggle } from "@/components/memphis/MemphisShape";
  * closing statement surrounded by forms, with the contact interface as
  * a dense glass panel.
  */
-export default function MemphisContact() {
+export default function MemphisContact({ lang }: { lang: Locale }) {
+  const { site, ui } = getContent(lang);
+  const [lead, accent, close] = ui.contact.closing;
   return (
     <>
       <section
@@ -30,11 +32,11 @@ export default function MemphisContact() {
 
           <Reveal>
             <h2 className="text-[clamp(2.6rem,7vw,6rem)] font-bold uppercase leading-[0.95] tracking-[-0.03em]">
-              Let&apos;s build
+              {lead}
               <br />
-              <span className="text-(--accent)">something</span>
+              <span className="text-(--accent)">{accent}</span>
               <br />
-              great.
+              {close}
             </h2>
           </Reveal>
 
@@ -63,7 +65,7 @@ export default function MemphisContact() {
                   href={site.cv}
                   className="chip px-4 py-2 text-[13px] font-medium text-(--fg)"
                 >
-                  CV
+                  {ui.contact.cv}
                 </MagneticButton>
               </nav>
             </GlassSurface>

@@ -7,7 +7,7 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import { site, hero } from "@/content/content";
+import { getContent, type Content, type Locale } from "@/content/i18n";
 import { EASE } from "@/components/primitives/Reveal";
 import MagneticButton from "@/components/primitives/MagneticButton";
 import GlassSurface from "@/components/primitives/GlassSurface";
@@ -57,7 +57,8 @@ function MaskedLine({
  * and parallax depths — placed, not templated — and a small circular lens
  * floats above them: glass whose only job is to bend the environment.
  */
-function HeroGlassStack() {
+function HeroGlassStack({ content }: { content: Content }) {
+  const { site, hero, ui } = content;
   const reduced = useReducedMotion();
   const initials = site.name
     .split(" ")
@@ -99,7 +100,7 @@ function HeroGlassStack() {
           className="h-20 w-20"
           style={{ borderRadius: "999px" }}
         >
-          <span className="sr-only">decorative lens</span>
+          <span className="sr-only">{ui.hero.lens}</span>
         </GlassSurface>
       </div>
 
@@ -133,13 +134,13 @@ function HeroGlassStack() {
           <dl className="space-y-3 text-sm">
             <div className="flex items-baseline justify-between gap-6">
               <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-(--faint)">
-                Currently
+                {ui.hero.currently}
               </dt>
               <dd className="text-(--muted)">{hero.currently}</dd>
             </div>
             <div className="flex items-baseline justify-between gap-6">
               <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-(--faint)">
-                Based in
+                {ui.hero.basedIn}
               </dt>
               <dd className="text-(--muted)">{hero.location}</dd>
             </div>
@@ -185,7 +186,9 @@ function HeroGlassStack() {
   );
 }
 
-export default function Hero() {
+export default function Hero({ lang }: { lang: Locale }) {
+  const content = getContent(lang);
+  const { site, ui } = content;
   const reduced = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
 
@@ -275,7 +278,7 @@ export default function Hero() {
                 glass
                 className="px-7 py-3.5 text-sm font-medium"
               >
-                View selected work
+                {ui.hero.cta}
                 <span aria-hidden className="text-(--accent)">
                   ↓
                 </span>
@@ -284,7 +287,7 @@ export default function Hero() {
                 href="#contact"
                 className="text-sm text-(--muted) transition-colors duration-300 hover:text-(--fg)"
               >
-                Get in touch
+                {ui.hero.contact}
               </a>
             </motion.div>
           </div>
@@ -292,7 +295,7 @@ export default function Hero() {
           {/* Lifted into the name's zone: the diagonal counterweight —
               type top-left, glass mid-right — instead of sinking below */}
           <div className="lg:col-span-5 lg:col-start-8 lg:-mt-48 lg:justify-self-end">
-            <HeroGlassStack />
+            <HeroGlassStack content={content} />
           </div>
         </div>
       </motion.div>

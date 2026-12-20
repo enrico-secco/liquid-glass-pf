@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { getImageProps } from "next/image";
-import { clientWorkCopy, type ClientProject } from "@/content/client-work";
+import type { ClientProject } from "@/content/client-work";
 import { BrowserFrame } from "@/components/work/Frames";
 
 // The real site is rendered at a desktop width and scaled to fit, so the
@@ -19,8 +19,21 @@ const SM = 640;
  * LCP image; the iframe (a whole second website — JS, fonts, analytics)
  * mounts on click, so it never weighs on load or on the client's numbers.
  */
-export default function LivePreview({ project }: { project: ClientProject }) {
-  const copy = clientWorkCopy.livePreview;
+export type LivePreviewLabels = {
+  open: string;
+  hint: string;
+  close: string;
+  frameTitle: string;
+};
+
+export default function LivePreview({
+  project,
+  labels: copy,
+}: {
+  project: ClientProject;
+  /** Already localized by the (server) case study page. */
+  labels: LivePreviewLabels;
+}) {
   const boxRef = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState<null | { native: boolean; scale: number }>(null);
 
@@ -81,7 +94,7 @@ export default function LivePreview({ project }: { project: ClientProject }) {
           <>
             <iframe
               src={project.url}
-              title={copy.frameTitle(project.domain)}
+              title={copy.frameTitle}
               sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms"
               referrerPolicy="strict-origin-when-cross-origin"
               className="absolute left-0 top-0 border-0 bg-white"

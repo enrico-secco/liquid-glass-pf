@@ -1,6 +1,7 @@
 "use client";
 
-import { projects, type Project } from "@/content/content";
+import { type Project } from "@/content/content";
+import { getContent, type Content, type Locale } from "@/content/i18n";
 import Reveal from "@/components/primitives/Reveal";
 import GlassSurface from "@/components/primitives/GlassSurface";
 import SectionHeading from "@/components/sections/SectionHeading";
@@ -54,7 +55,13 @@ function Squiggleish() {
   );
 }
 
-function ProjectPanel({ project }: { project: Project }) {
+function ProjectPanel({
+  project,
+  ui,
+}: {
+  project: Project;
+  ui: Content["ui"];
+}) {
   const meta = (
     <div>
       <div className="flex items-baseline gap-4">
@@ -77,7 +84,7 @@ function ProjectPanel({ project }: { project: Project }) {
         ))}
       </div>
       <p className="mt-3 text-sm text-(--muted)">{project.impact}</p>
-      <CaseStudy project={project} />
+      <CaseStudy project={project} ui={ui} />
     </div>
   );
 
@@ -114,15 +121,16 @@ function ProjectPanel({ project }: { project: Project }) {
   );
 }
 
-export default function MemphisWork() {
+export default function MemphisWork({ lang }: { lang: Locale }) {
+  const { projects, ui } = getContent(lang);
   return (
     <section id="work" className="relative px-6 py-32 sm:px-12 lg:px-24 lg:py-44">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading index="01" title="Selected work" />
+        <SectionHeading index="01" title={ui.sections.work} />
         <div className="mt-16 space-y-20 lg:space-y-28">
           {projects.map((project) => (
             <Reveal key={project.id}>
-              <ProjectPanel project={project} />
+              <ProjectPanel project={project} ui={ui} />
             </Reveal>
           ))}
         </div>

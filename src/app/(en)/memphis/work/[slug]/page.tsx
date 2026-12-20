@@ -14,12 +14,12 @@ export async function generateMetadata({
   params,
 }: PageProps<"/memphis/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  return caseStudyMetadata(getClientProject(slug), "memphis");
+  return caseStudyMetadata(getClientProject(slug, "en"), "memphis", "en");
 }
 
 export default async function CaseStudyPage({ params }: PageProps<"/memphis/work/[slug]">) {
   const { slug } = await params;
-  const project = getClientProject(slug);
+  const project = getClientProject(slug, "en");
   if (!project) notFound();
-  return <CaseStudy project={project} variant="memphis" />;
+  return <CaseStudy project={project} variant="memphis" lang="en" />;
 }

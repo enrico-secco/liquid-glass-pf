@@ -8,6 +8,8 @@
  */
 
 import { workShots } from "@/content/work-shots";
+import { clientProjectsPt, clientWorkCopyPt } from "@/content/client-work.pt";
+import { localizedPath, type Locale } from "@/content/i18n";
 
 export type Shot = { src: string; width: number; height: number };
 export type FramedShot = Shot & { alt: string };
@@ -65,6 +67,8 @@ export const clientWorkCopy = {
   intro:
     "Two sites I designed and built for businesses in Londrina, both in production.",
   readCaseStudy: "Read case study",
+  /** Page title suffix: "<client> — case study". */
+  caseStudy: "case study",
   visitSite: "Visit site",
   backToWork: "Back to work",
   nextProject: "Next project",
@@ -90,7 +94,7 @@ export const clientProjects: ClientProject[] = [
     client: "Jipes.com.br",
     title: "Jipes.com.br, a jeep and 4x4 dealer",
     summary:
-      "A jeep dealer's site that shows the stock on the first screen in about 0.8 s on a low-end phone, managed by the store through its own panel.",
+      "A jeep dealer's site that shows the stock on the first screen in about 0.8\u00a0s on a low-end phone, managed by the store through its own panel.",
     url: "https://jipes.com.br",
     domain: "jipes.com.br",
     year: "2026",
@@ -244,19 +248,34 @@ export const clientProjects: ClientProject[] = [
   },
 ];
 
+export type ClientWorkCopy = typeof clientWorkCopy;
+
+/** Client work in a language. English (this file) is the source; the
+ *  pt-BR text lives in client-work.pt.ts, typed against these shapes. */
+export function getClientWork(lang: Locale): {
+  copy: ClientWorkCopy;
+  projects: ClientProject[];
+} {
+  return lang === "pt"
+    ? { copy: clientWorkCopyPt, projects: clientProjectsPt }
+    : { copy: clientWorkCopy, projects: clientProjects };
+}
+
 export type CaseStudyVariant = "glass" | "memphis";
 
 /** Case study URL: each variant has its own route, so a visitor in the
- *  Memphis world stays in it (/memphis/work/<slug>). */
-export function caseStudyHref(slug: string, variant?: CaseStudyVariant) {
-  return `${variant === "memphis" ? "/memphis" : ""}/work/${slug}`;
+ *  Memphis world stays in it (/memphis/work/<slug>), and each language
+ *  its own prefix (/pt/work/<slug>). */
+export function caseStudyHref(slug: string, variant?: CaseStudyVariant, lang: Locale = "en") {
+  return localizedPath(lang, variant === "memphis" ? `/memphis/work/${slug}` : `/work/${slug}`);
 }
 
-/** "Back to work" target: the client-work block of the same variant. */
-export function backToWorkHref(variant: CaseStudyVariant) {
-  return `${variant === "memphis" ? "/memphis" : "/"}#client-work`;
+/** "Back to work" target: the client-work block of the same variant and
+ *  language. */
+export function backToWorkHref(variant: CaseStudyVariant, lang: Locale = "en") {
+  return `${localizedPath(lang, variant === "memphis" ? "/memphis" : "/")}#client-work`;
 }
 
-export function getClientProject(slug: string) {
-  return clientProjects.find((p) => p.slug === slug);
+export function getClientProject(slug: string, lang: Locale = "en") {
+  return getClientWork(lang).projects.find((p) => p.slug === slug);
 }

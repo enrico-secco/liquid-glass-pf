@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getContent, localizedPath, type Locale } from "@/content/i18n";
 
 /**
  * Variant switcher as material swatches (theme-switcher pattern: the
@@ -62,42 +63,39 @@ function MemphisSwatch() {
 }
 
 const VARIANTS = [
-  {
-    key: "glass",
-    href: "/",
-    label: "Liquid Glass — dark · editorial · optical",
-    Swatch: GlassSwatch,
-  },
-  {
-    key: "memphis",
-    href: "/memphis",
-    label: "Neo-Memphis — vivid · geometric · playful",
-    Swatch: MemphisSwatch,
-  },
+  { key: "glass", path: "/", Swatch: GlassSwatch },
+  { key: "memphis", path: "/memphis", Swatch: MemphisSwatch },
 ] as const;
 
 type VariantKey = (typeof VARIANTS)[number]["key"];
 
+/** Switches variant within the current language. */
 export default function VariantSwitch({
+  lang,
   current,
   hrefs,
 }: {
+  lang: Locale;
   current: VariantKey;
   /** Per-page targets — e.g. a case study maps /work/x ↔ /memphis/work/x.
-   *  Defaults to the two home pages. */
+   *  Already localized. Defaults to the two home pages
+   *  in the current language. */
   hrefs?: Record<VariantKey, string>;
 }) {
+  const { ui } = getContent(lang);
   return (
     <nav
-      aria-label="Design variant"
+      aria-label={ui.variants.label}
       className="glass fixed bottom-4 right-4 z-40 flex items-center gap-1.5 rounded-full p-1.5 lg:bottom-auto lg:right-6 lg:top-5"
     >
-      {VARIANTS.map(({ key, href, label, Swatch }) => {
+      {VARIANTS.map(({ key, path, Swatch }) => {
         const active = key === current;
+        const href = hrefs?.[key] ?? localizedPath(lang, path);
+        const label = ui.variants[key];
         return (
           <Link
             key={key}
-            href={hrefs?.[key] ?? href}
+            href={href}
             title={label}
             aria-label={label}
             aria-current={active ? "page" : undefined}

@@ -1,7 +1,8 @@
-import { site } from "@/content/content";
+import { getContent, type Locale } from "@/content/i18n";
 import Reveal from "@/components/primitives/Reveal";
 
-export default function Contact() {
+export default function Contact({ lang }: { lang: Locale }) {
+  const { site, ui } = getContent(lang);
   return (
     <>
       <section
@@ -11,7 +12,7 @@ export default function Contact() {
         <div className="mx-auto w-full max-w-6xl">
           <Reveal>
             <p className="font-mono text-[13px] uppercase tracking-[0.2em] text-(--muted)">
-              Have a project in mind?
+              {ui.contact.prompt}
             </p>
           </Reveal>
           <Reveal delay={0.1}>
@@ -56,7 +57,7 @@ export default function Contact() {
               rel="noopener"
               className="px-3 py-1.5 font-mono text-[12px] text-(--muted) transition-colors duration-300 hover:text-(--fg)"
             >
-              CV
+              {ui.contact.cv}
             </a>
           </nav>
         </div>

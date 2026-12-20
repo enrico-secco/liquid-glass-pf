@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { site, hero } from "@/content/content";
+import { getContent, type Content, type Locale } from "@/content/i18n";
 import { EASE } from "@/components/primitives/Reveal";
 import MagneticButton from "@/components/primitives/MagneticButton";
 import GlassSurface from "@/components/primitives/GlassSurface";
@@ -44,7 +44,8 @@ function MaskedLine({
  * glass panel floating INSIDE it — the moment that states the concept:
  * glass interface inside a Neo-Memphis world.
  */
-function HeroComposition() {
+function HeroComposition({ content }: { content: Content }) {
+  const { hero, ui } = content;
   const reduced = useReducedMotion();
   return (
     <motion.div
@@ -102,7 +103,7 @@ function HeroComposition() {
           style={{ borderRadius: "var(--radius-card)" }}
         >
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-(--faint)">
-            Currently
+            {ui.hero.currently}
           </p>
           <p className="mt-1 font-medium">{hero.currently}</p>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -118,7 +119,9 @@ function HeroComposition() {
   );
 }
 
-export default function MemphisHero() {
+export default function MemphisHero({ lang }: { lang: Locale }) {
+  const content = getContent(lang);
+  const { site, ui } = content;
   const reduced = useReducedMotion();
   const [first, last] = site.name.split(" ");
 
@@ -159,7 +162,7 @@ export default function MemphisHero() {
               glass
               className="px-7 py-3.5 text-sm font-semibold"
             >
-              View selected work
+              {ui.hero.cta}
               <span aria-hidden className="text-(--accent)">
                 ↓
               </span>
@@ -168,13 +171,13 @@ export default function MemphisHero() {
               href="#contact"
               className="text-sm font-medium text-(--muted) transition-colors duration-300 hover:text-(--fg)"
             >
-              Get in touch
+              {ui.hero.contact}
             </a>
           </motion.div>
         </div>
 
         <div className="lg:col-span-5">
-          <HeroComposition />
+          <HeroComposition content={content} />
         </div>
       </div>
     </section>

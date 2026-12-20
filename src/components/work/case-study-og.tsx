@@ -1,16 +1,18 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
-import { getClientProject } from "@/content/client-work";
-import { site } from "@/content/content";
+import { getClientProject, getClientWork } from "@/content/client-work";
+import { getContent, type Locale } from "@/content/i18n";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
 /** Link preview shared by both case study routes: the case study title
  *  over the dark room, with the live site's first screen in a browser
  *  frame breaking out of the right edge. */
-export async function renderCaseStudyOg(slug: string) {
-  const project = getClientProject(slug)!;
+export async function renderCaseStudyOg(slug: string, lang: Locale = "en") {
+  const project = getClientProject(slug, lang)!;
+  const { copy } = getClientWork(lang);
+  const { site } = getContent(lang);
   const shot = await readFile(path.join(process.cwd(), "public", "work", slug, "og-shot.jpg"));
   const shotSrc = `data:image/jpeg;base64,${shot.toString("base64")}`;
 
@@ -37,8 +39,7 @@ export async function renderCaseStudyOg(slug: string) {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", fontSize: 20, letterSpacing: 4, color: "rgba(242,242,244,0.58)" }}>
-            <div style={{ width: 12, height: 12, borderRadius: 999, background: "#4ade80", marginRight: 14 }} />
-            CLIENT WORK · LIVE
+            {copy.eyebrow.toUpperCase()}
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 64, lineHeight: 1.02, letterSpacing: -2.5 }}>{project.client}</div>
