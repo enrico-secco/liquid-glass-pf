@@ -1,13 +1,14 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { caseStudyHref, clientWorkCopy, type ClientProject } from "@/content/client-work";
+import { caseStudyHref, getClientWork, type ClientProject } from "@/content/client-work";
+import type { Locale } from "@/content/i18n";
 import { BrowserFrame, PhoneFrame, ScrollShot } from "@/components/work/Frames";
 
 /**
  * Home card visual: the live site in a browser frame (its full page glides
- * by on hover/focus) with the phone version overlapping a corner. Two glass
- * surfaces sit on the real imagery — the live chip, always, and the case
- * study control, on hover — so the material bends actual product pixels.
+ * by on hover/focus) with the phone version overlapping a corner. The case
+ * study control is glass over the real imagery, shown on hover/focus, so
+ * the material bends actual product pixels.
  * Shared by both variants; `.memphis` restyles the frames.
  */
 export default function ShowcaseVisual({
@@ -15,17 +16,19 @@ export default function ShowcaseVisual({
   phoneSide = "right",
   frameShadow,
   variant,
+  lang,
 }: {
   project: ClientProject;
   phoneSide?: "left" | "right";
   /** Memphis only: color of the frame's offset block. */
   frameShadow?: string;
   variant?: "memphis";
+  lang: Locale;
 }) {
-  const copy = clientWorkCopy;
+  const { copy } = getClientWork(lang);
   return (
     <Link
-      href={caseStudyHref(project.slug, variant)}
+      href={caseStudyHref(project.slug, variant, lang)}
       aria-label={`${copy.readCaseStudy}: ${project.title}`}
       data-cursor={`${copy.readCaseStudy} →`}
       className="scroll-trigger group relative block rounded-[18px] pb-10 sm:pb-12"

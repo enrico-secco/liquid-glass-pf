@@ -12,14 +12,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<"/work/[slug]">): Promise<Metadata> {
+}: PageProps<"/pt/memphis/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  return caseStudyMetadata(getClientProject(slug), "glass");
+  return caseStudyMetadata(getClientProject(slug, "pt"), "memphis", "pt");
 }
 
-export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
+export default async function CaseStudyPage({ params }: PageProps<"/pt/memphis/work/[slug]">) {
   const { slug } = await params;
-  const project = getClientProject(slug);
+  const project = getClientProject(slug, "pt");
   if (!project) notFound();
-  return <CaseStudy project={project} variant="glass" />;
+  return <CaseStudy project={project} variant="memphis" lang="pt" />;
 }

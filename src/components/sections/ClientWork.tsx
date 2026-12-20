@@ -1,13 +1,14 @@
 import Link from "next/link";
-import { caseStudyHref, clientProjects, clientWorkCopy, type ClientProject } from "@/content/client-work";
+import { caseStudyHref, getClientWork, type ClientProject } from "@/content/client-work";
+import type { Locale } from "@/content/i18n";
 import Reveal from "@/components/primitives/Reveal";
 import ShowcaseVisual from "@/components/work/ShowcaseVisual";
 import SectionHeading from "@/components/sections/SectionHeading";
 
 /** Section heading shared by both variants: its own chapter (02), apart
  *  from the employer projects in "Selected work", with a live signal. */
-export function ClientWorkHeading() {
-  const copy = clientWorkCopy;
+export function ClientWorkHeading({ lang }: { lang: Locale }) {
+  const { copy } = getClientWork(lang);
   return (
     <>
       <SectionHeading index="02" title={copy.sectionTitle} />
@@ -23,11 +24,13 @@ export function ClientWorkHeading() {
 export function ClientProjectMeta({
   project,
   variant,
+  lang,
 }: {
   project: ClientProject;
   variant?: "memphis";
+  lang: Locale;
 }) {
-  const copy = clientWorkCopy;
+  const { copy } = getClientWork(lang);
   return (
     <div>
       <p className="font-mono text-[12px] text-(--accent)">{project.type}</p>
@@ -44,7 +47,7 @@ export function ClientProjectMeta({
       </div>
       <div className="mt-7 flex flex-wrap items-center gap-3">
         <Link
-          href={caseStudyHref(project.slug, variant)}
+          href={caseStudyHref(project.slug, variant, lang)}
           className="chip py-2 text-[13px] font-medium transition-colors duration-300 hover:text-(--fg)"
         >
           {copy.readCaseStudy} <span aria-hidden className="text-(--accent)">→</span>
@@ -67,13 +70,14 @@ export function ClientProjectMeta({
  * imagery in frames (the brightest objects in the dark room), alternating
  * sides so the two projects don't read as a template.
  */
-export default function ClientWork() {
+export default function ClientWork({ lang }: { lang: Locale }) {
+  const { projects } = getClientWork(lang);
   return (
     <section id="client-work" className="px-6 py-32 sm:px-12 lg:px-24 lg:py-44">
       <div className="mx-auto max-w-6xl">
-        <ClientWorkHeading />
+        <ClientWorkHeading lang={lang} />
         <div className="work-list mt-16 space-y-28 lg:mt-20 lg:space-y-40">
-          {clientProjects.map((project, i) => {
+          {projects.map((project, i) => {
             const flip = i % 2 === 1;
             return (
               <Reveal key={project.slug} delay={0.05}>
@@ -91,10 +95,10 @@ export default function ClientWork() {
                     }}
                   />
                   <div className={`relative lg:col-span-8 ${flip ? "lg:order-2" : ""}`}>
-                    <ShowcaseVisual project={project} phoneSide={flip ? "left" : "right"} />
+                    <ShowcaseVisual project={project} phoneSide={flip ? "left" : "right"} lang={lang} />
                   </div>
                   <div className={`relative lg:col-span-4 ${flip ? "lg:order-1" : ""}`}>
-                    <ClientProjectMeta project={project} />
+                    <ClientProjectMeta project={project} lang={lang} />
                   </div>
                 </article>
               </Reveal>
