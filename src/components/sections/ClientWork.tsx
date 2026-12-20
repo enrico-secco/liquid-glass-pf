@@ -2,22 +2,22 @@ import Link from "next/link";
 import { caseStudyHref, clientProjects, clientWorkCopy, type ClientProject } from "@/content/client-work";
 import Reveal from "@/components/primitives/Reveal";
 import ShowcaseVisual from "@/components/work/ShowcaseVisual";
+import SectionHeading from "@/components/sections/SectionHeading";
 
-/** Eyebrow shared by both variants: a live signal, not a section number —
- *  this block extends "Selected work" rather than starting a new chapter. */
+/** Section heading shared by both variants: its own chapter (02), apart
+ *  from the employer projects in "Selected work", with a live signal. */
 export function ClientWorkHeading() {
   const copy = clientWorkCopy;
   return (
-    <Reveal>
-      <p className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.18em] text-(--muted)">
-        <span className="live-dot" aria-hidden />
-        {copy.eyebrow}
-      </p>
-      <h2 className="mt-5 max-w-2xl text-[clamp(1.75rem,3.5vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.025em]">
-        {copy.title}
-      </h2>
-      <p className="mt-4 max-w-xl leading-relaxed text-(--muted)">{copy.intro}</p>
-    </Reveal>
+    <>
+      <SectionHeading index="02" title={copy.sectionTitle} />
+      <Reveal>
+        <p className="mt-6 max-w-xl leading-relaxed text-(--muted)">
+          <span className="live-dot mr-2.5 inline-block align-middle" aria-hidden />
+          {copy.intro}
+        </p>
+      </Reveal>
+    </>
   );
 }
 
@@ -70,7 +70,7 @@ export function ClientProjectMeta({
  */
 export default function ClientWork() {
   return (
-    <section id="client-work" className="px-6 pb-32 sm:px-12 lg:px-24 lg:pb-44">
+    <section id="client-work" className="px-6 py-32 sm:px-12 lg:px-24 lg:py-44">
       <div className="mx-auto max-w-6xl">
         <ClientWorkHeading />
         <div className="work-list mt-16 space-y-28 lg:mt-20 lg:space-y-40">

@@ -6,7 +6,7 @@ export default function About() {
   return (
     <section id="about" className="px-6 py-32 sm:px-12 lg:px-24 lg:py-44">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading index="04" title="About" />
+        <SectionHeading index="05" title="About" />
         <div className="mt-16 grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-7 lg:pl-[8%]">
             <p className="text-[clamp(1.5rem,2.8vw,2.25rem)] font-medium leading-snug tracking-[-0.02em]">

@@ -51,7 +51,7 @@ export default function GlassNav() {
       transition={{ duration: 0.8, delay: 0.5, ease: [...EASE] }}
     >
       <motion.nav
-        className="glass flex items-center gap-1 rounded-full py-1.5 pl-5 pr-1.5"
+        className="glass flex items-center gap-1 rounded-full py-1.5 pl-4 pr-1.5 sm:pl-5"
         animate={{ scale: scrolled ? 0.96 : 1 }}
         transition={SPRING}
         style={{
@@ -68,7 +68,7 @@ export default function GlassNav() {
       >
         <a
           href="#top"
-          className="mr-4 text-sm font-medium tracking-tight"
+          className="mr-2 text-sm font-medium tracking-tight sm:mr-4"
           aria-label={site.name}
         >
           {site.name.split(" ").map((w) => w[0]).join("")}
@@ -79,7 +79,10 @@ export default function GlassNav() {
           {site.nav.map((item) => {
             const isActive = active === item.href;
             return (
-              <li key={item.href} className="relative">
+              <li
+                key={item.href}
+                className={`relative ${item.hideOnMobile ? "max-sm:hidden" : ""}`}
+              >
                 {isActive && (
                   <motion.span
                     layoutId="nav-droplet"
@@ -92,7 +95,7 @@ export default function GlassNav() {
                 )}
                 <a
                   href={item.href}
-                  className={`relative block rounded-full px-3.5 py-2 text-[13px] transition-colors duration-300 sm:px-4 ${
+                  className={`relative block rounded-full px-2.5 py-2 text-[12.5px] transition-colors duration-300 sm:px-4 sm:text-[13px] ${
                     isActive ? "text-(--fg)" : "text-(--muted) hover:text-(--fg)"
                   }`}
                 >

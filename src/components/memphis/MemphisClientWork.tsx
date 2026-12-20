@@ -12,7 +12,7 @@ import { Circle, Ring, ZigZag, Dots, Semi } from "@/components/memphis/MemphisSh
  */
 export default function MemphisClientWork() {
   return (
-    <section id="client-work" className="relative px-6 pb-32 sm:px-12 lg:px-24 lg:pb-44">
+    <section id="client-work" className="relative px-6 py-32 sm:px-12 lg:px-24 lg:py-44">
       <div className="mx-auto max-w-6xl">
         <ClientWorkHeading />
         <div className="mt-16 space-y-28 lg:space-y-36">

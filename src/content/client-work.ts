@@ -61,9 +61,9 @@ const e = workShots.esiosecco;
 
 export const clientWorkCopy = {
   eyebrow: "Client work · live",
-  title: "Shipped for local businesses.",
+  sectionTitle: "Client work",
   intro:
-    "Two sites I designed and built end to end for businesses in Londrina, Brazil — both in production.",
+    "I designed and built these two sites for businesses in Londrina. One of them is my dad's office. Both are live.",
   readCaseStudy: "Read case study",
   visitSite: "Visit site",
   live: "Live",
@@ -89,9 +89,9 @@ export const clientProjects: ClientProject[] = [
   {
     slug: "jipes",
     client: "Jipes.com.br",
-    title: "Jipes.com.br — jeep & 4x4 dealer",
+    title: "Jipes.com.br, a jeep and 4x4 dealer",
     summary:
-      "A stock-first dealer site that opens in 0.8 s on a weak phone, with a store panel that publishes, and a real-time 3D Willys.",
+      "A jeep dealer's site that shows the stock on the first screen in about 0.8 s on a cheap phone. The store runs it from its own panel.",
     url: "https://jipes.com.br",
     domain: "jipes.com.br",
     year: "2026",
@@ -110,15 +110,15 @@ export const clientProjects: ClientProject[] = [
       { value: "620 KB", label: "3D model, down from 2.8 MB (glTF + meshopt)" },
     ],
     context: [
-      "Jipes.com.br sells jeeps and 4x4s from a yard in Londrina. The brief: sell the stock from the first screen — real photos, prices, one tap to WhatsApp — on a phone with weak 4G, and let the store manage its cars without calling a developer.",
-      "The first version opened on the 3D Willys and took 3 to 5 s on a low-end phone. Moving the 3D to its own page and making the home stock-first brought the first screen to about 0.8 s on the same phone.",
+      "Jipes.com.br sells jeeps and 4x4s from a yard in Londrina. The site had to show real stock, with photos, prices and a WhatsApp button, on the first screen of a phone with weak 4G. The store also needed to add and edit cars without calling me.",
+      "My first version opened on the 3D Willys and took 3 to 5 s to load on a low-end phone. I moved the 3D to its own page and built the home around the stock, and the first screen dropped to about 0.8 s on the same phone.",
     ],
     features: [
       {
         id: "home",
         kicker: "01 / Home",
-        title: "The stock, from the first screen",
-        body: "The whole home arrives as HTML: the first screen is text plus three stock photos, and the motion layer (GSAP + Lenis) loads only after the page is on screen. Measured on the production setup — low-end Android, 4× CPU slowdown, slow 4G — the first screen is complete in about 0.8 s.",
+        title: "Stock on the first screen",
+        body: "The home is plain HTML. The first screen is text and three stock photos, and the animation code (GSAP and Lenis) loads after the page is visible. On the production site, with a low-end Android, the CPU slowed 4× and slow 4G, the first screen finishes in about 0.8 s.",
         desktop: { ...j["home-desktop"], alt: "jipes.com.br home on desktop" },
         mobile: { ...j["home-mobile"], alt: "jipes.com.br home on a phone" },
         path: "jipes.com.br",
@@ -126,8 +126,8 @@ export const clientProjects: ClientProject[] = [
       {
         id: "estoque",
         kicker: "02 / Stock",
-        title: "Filters that live in the URL",
-        body: "Type chips plus a filter panel — brand, price and year bands, fuel, traction, gearbox — where a facet only appears when the stock has two or more values for it, and counts follow the other choices. Everything is in the URL, so a filtered link shared on WhatsApp opens already filtered: a one-line inline script applies it before the first paint, and React takes over when it loads.",
+        title: "Filters you can share",
+        body: "Visitors filter by type, brand, price, year, fuel, traction and gearbox. A filter only appears when the stock has at least two options for it, and the counts update as you choose. The filters are kept in the URL, so a link sent on WhatsApp opens with the same filters: a one-line inline script applies them before the first paint, and React takes over when it loads.",
         desktop: { ...j["estoque-desktop"], alt: "The /estoque page filtered to trail-ready jeeps" },
         mobile: { ...j["estoque-mobile"], alt: "The filtered stock page on a phone" },
         path: "jipes.com.br/estoque?f=trilha",
@@ -135,8 +135,8 @@ export const clientProjects: ClientProject[] = [
       {
         id: "car",
         kicker: "03 / Car pages",
-        title: "One page per car, made to be shared",
-        body: "Every published car — sold ones included — gets its own page: swipeable gallery with full-screen 2048 px photos, price and “Tenho interesse” (WhatsApp with the car and its link prefilled), spec sheet and similar cars. Each page has its own title, description and share image for WhatsApp and Google, plus schema.org Car data. Photos are cut ahead of time to four widths, as AVIF with a WebP/JPEG fallback.",
+        title: "A page for every car",
+        body: "Every published car has its own page, sold ones included. It has a swipeable gallery with full-screen 2048 px photos, the price, a “Tenho interesse” button that opens WhatsApp with the car and its link filled in, the spec sheet and similar cars. Each page has its own title, description and share image for WhatsApp and Google, plus schema.org Car data. Photos are resized ahead of time to four widths, in AVIF with a WebP or JPEG fallback.",
         desktop: { ...j["car-desktop"], alt: "A car page on jipes.com.br: gallery, price and interest button" },
         mobile: { ...j["car-mobile"], alt: "A car page on a phone" },
         path: "jipes.com.br/estoque/willys-1972",
@@ -144,8 +144,8 @@ export const clientProjects: ClientProject[] = [
       {
         id: "panel",
         kicker: "04 / Store panel",
-        title: "A panel that publishes the site",
-        body: "The store logs in and manages every car, drafts included: status, the three cars featured on the home, shown or hidden — each tap saves right away. Adding a car takes photos from the gallery or the camera, resized and encoded in the browser and uploaded while the form is still being filled in; what's typed stays in the browser until the save goes through. “Publicar” starts a production build through a Workers Builds deploy hook, and the panel's bar says when the new version is live.",
+        title: "The store's panel",
+        body: "The store logs in to manage every car, drafts included: its status, which three cars are featured on the home, and whether it's shown. Each tap saves right away. To add a car, they pick photos from the gallery or take them with the camera, and the browser resizes and uploads them while the form is still being filled in. What they type stays in the browser until the save goes through. “Publicar” starts a production build through a Workers Builds deploy hook, and the panel shows when the new version is live.",
         // Slot: panel screenshots, captured from a test environment (never
         // the production panel). Add as public/work/jipes/panel-list.webp
         // and panel-form.webp, then set desktop/mobile here.
@@ -153,15 +153,15 @@ export const clientProjects: ClientProject[] = [
       {
         id: "divulgar",
         kicker: "05 / Social media",
-        title: "Instagram and WhatsApp pieces, made in the browser",
-        body: "From a saved car, the panel draws the Instagram carousel (1080×1350), story (1080×1920) and WhatsApp (1080×1080) pieces on a canvas: tick the photos, the first becomes a designed cover with the price and both sellers' numbers, the rest get the logo in the corner. “Compartilhar” hands the whole set to the phone's share sheet; “Baixar” saves it, as a .zip for a carousel. Nothing is stored.",
+        title: "Social media posts from the panel",
+        body: "For a saved car, the panel draws the Instagram carousel (1080×1350), story (1080×1920) and WhatsApp (1080×1080) images on a canvas. The store picks the photos. The first one becomes a cover with the price and both sellers' numbers, and the others get the logo in a corner. “Compartilhar” opens the phone's share sheet with all of them and “Baixar” saves them, as a .zip for a carousel. The images are made on the device and never stored.",
         // Slot: public/work/jipes/divulgar.webp (test-environment capture).
       },
       {
         id: "willys",
         kicker: "06 / 3D",
         title: "A real-time Willys CJ-5",
-        body: "Modeled procedurally in headless Blender from real CJ-5 dimensions, exported as glTF with meshopt (2.8 MB → 620 KB) and rendered with Three.js: physical materials, HDRI lighting, ambient occlusion and bloom. Drag to orbit, tap hotspots to fold the windshield or flash the headlights, repaint it — then scroll, and the camera rig drives it about 15 m down a procedural off-road trail, through a mud puddle that mirrors the jeep.",
+        body: "I modeled it procedurally in headless Blender from real CJ-5 dimensions, exported it as glTF with meshopt (2.8 MB down to 620 KB) and rendered it with Three.js. You can orbit it, tap hotspots to fold the windshield or flash the headlights, and repaint it. Scrolling drives it about 15 m down an off-road trail and through a mud puddle that reflects the jeep.",
         desktop: { ...j["willys-desktop"], alt: "The 3D Willys CJ-5 page at night, with hotspots and the paint configurator" },
         mobile: { ...j["willys-mobile"], alt: "The 3D Willys page on a phone" },
         path: "jipes.com.br/willys",
@@ -170,9 +170,9 @@ export const clientProjects: ClientProject[] = [
       },
     ],
     architecture: [
-      { label: "Rendering", value: "Next.js 16 static export — every page is a file; nothing runs on a server when someone visits." },
-      { label: "Hosting", value: "A Cloudflare Worker serves the files; its only server code is /api/* — photo uploads and publish, checked against the Supabase login." },
-      { label: "Data", value: "Stock read from Supabase at build time; database rules return only published cars to the public key." },
+      { label: "Rendering", value: "Next.js 16 static export. Every page is a file, and nothing runs on a server when someone visits." },
+      { label: "Hosting", value: "A Cloudflare Worker serves the files. Its only server code is /api/*, for photo uploads and publishing, checked against the Supabase login." },
+      { label: "Data", value: "The stock is read from Supabase at build time, and database rules return only published cars to the public key." },
       { label: "Photos", value: "Cloudflare R2, pre-cut to 400/800/1200/2048 px as AVIF plus a fallback, picked by a custom next/image loader." },
       { label: "Workflow", value: "Preview link per branch, secret scan (gitleaks) on every pull request, 301s for every old WordPress address." },
     ],
@@ -187,9 +187,9 @@ export const clientProjects: ClientProject[] = [
   {
     slug: "esiosecco",
     client: "Esio Secco Despachante",
-    title: "Esio Secco Despachante — vehicle paperwork",
+    title: "Esio Secco Despachante, vehicle paperwork",
     summary:
-      "A WhatsApp-first landing page for a Detran/PR vehicle paperwork office: no server, no build, every button a message already written.",
+      "My dad's vehicle paperwork office in Londrina. Every button on the page opens WhatsApp with the request already typed.",
     url: "https://esioseccodespachante.com.br",
     domain: "esioseccodespachante.com.br",
     year: "2026",
@@ -203,19 +203,19 @@ export const clientProjects: ClientProject[] = [
     },
     stats: [
       { value: "0", label: "servers, databases or build steps" },
-      { value: "12", label: "services, each one tap to a written WhatsApp message" },
+      { value: "12", label: "services, each one tap away on WhatsApp" },
       { value: "1", label: "design system shared with Jipes.com.br" },
     ],
     context: [
-      "A Detran/PR vehicle paperwork office in Londrina, working since 1994. The old WordPress site, from 2018, sat on shared hosting whose certificate didn't cover the domain — visitors met a security warning — and it advertised an e-mail nobody read.",
-      "Every customer conversation already happened on WhatsApp. The new site just had to get people there with the right message.",
+      "My dad's office has handled Detran/PR vehicle paperwork in Londrina since 1994. The old site was a 2018 WordPress install on shared hosting whose certificate didn't cover the domain, so visitors got a security warning. It also listed an e-mail address nobody read.",
+      "Customers already talked to the office on WhatsApp, so the new site sends them there with the right message.",
     ],
     features: [
       {
         id: "whatsapp",
         kicker: "01 / Contact",
-        title: "Every button is a message already written",
-        body: "Each of the 12 services, each situation and each call to action is a wa.me link with its own prefilled message — tap “Pedir pelo WhatsApp” under “Transferência de propriedade” and the office receives exactly that. No e-mail, no backend, nothing to keep running.",
+        title: "Requests go straight to WhatsApp",
+        body: "Each of the 12 services, and every other button on the page, is a wa.me link with its own message. Tapping “Pedir pelo WhatsApp” under “Transferência de propriedade” sends the office exactly that request. There's no e-mail inbox or backend to maintain.",
         desktop: { ...e["services-desktop"], alt: "The services grid on esioseccodespachante.com.br, each card with a “Pedir pelo WhatsApp” link" },
         mobile: { ...e["home-mobile"], alt: "Esio Secco on a phone" },
         path: "esioseccodespachante.com.br/#servicos",
@@ -223,22 +223,22 @@ export const clientProjects: ClientProject[] = [
       {
         id: "request",
         kicker: "02 / Request form",
-        title: "A form that sends nothing",
-        body: "The request form looks like any other — service, name, plate, notes — but it doesn't post anywhere: a few lines of JavaScript assemble the message and open WhatsApp with it, ready for the office. Without JavaScript, every button still works as a plain link.",
+        title: "A form that opens WhatsApp",
+        body: "The request form asks for the service, name, plate and notes, but it doesn't post anywhere. A few lines of JavaScript put the message together and open WhatsApp with it. Without JavaScript, every button still works as a plain link.",
         desktop: { ...e["request-desktop"], alt: "The request form: service, name, plate and notes, with an “Enviar no WhatsApp” button" },
         path: "esioseccodespachante.com.br/#pedido",
       },
       {
         id: "system",
         kicker: "03 / Design system",
-        title: "One design system, two businesses",
-        body: "The page reuses the Jipes.com.br design system — the same light theme, tokens, type (Archivo, Big Shoulders Stencil, JetBrains Mono) and components — in plain HTML, CSS and a few lines of JavaScript. The two sites link to each other: the dealer's paperwork is done by the despachante. The same idea as this portfolio, from the other side: one material, two worlds.",
+        title: "Same design system as Jipes",
+        body: "The page reuses the Jipes.com.br design system (light theme, tokens, the Archivo, Big Shoulders Stencil and JetBrains Mono fonts, and components) in plain HTML, CSS and a little JavaScript. The two sites link to each other, since the office handles the dealer's paperwork.",
       },
       {
         id: "launch",
         kicker: "04 / Launch",
-        title: "A clean move off the old site",
-        body: "Static files on a Cloudflare Worker with a preview link for every branch and a secret scan on every pull request. The old WordPress addresses redirect to the matching sections of the new page, so links already shared keep working.",
+        title: "Moving off the old site",
+        body: "Static files on a Cloudflare Worker, with a preview link for every branch and a secret scan on every pull request. Old WordPress addresses redirect to the matching section of the new page, so links people already shared still work.",
       },
     ],
     phones: [{ ...e["home-mobile"], alt: "Esio Secco on a phone" }],

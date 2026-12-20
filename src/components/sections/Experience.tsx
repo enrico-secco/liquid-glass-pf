@@ -118,7 +118,7 @@ export default function Experience() {
   return (
     <section id="experience" className="px-6 py-32 sm:px-12 lg:px-24 lg:py-44">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading index="03" title="Experience" />
+        <SectionHeading index="04" title="Experience" />
         <div className="mt-16 border-b border-white/8">
           {experience.map((role) => (
             <RoleBlock key={role.company} role={role} />
