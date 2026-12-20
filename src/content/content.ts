@@ -213,3 +213,58 @@ export const about = {
     { label: "Base", value: "Brazil · Remote" },
   ],
 };
+
+/**
+ * Interface strings (buttons, labels, headings) — kept here so components
+ * stay free of copy and every locale carries the same keys. The pt-BR
+ * counterpart lives in content.pt.ts; see i18n.ts for the accessor.
+ */
+export const ui = {
+  language: {
+    /** The toggle shows the language it leads to. */
+    switchTo: "PT",
+    switchLabel: "Ler em português",
+  },
+  sections: {
+    work: "Selected work",
+    engineering: "Engineering",
+    experience: "Experience",
+    about: "About",
+  },
+  hero: {
+    cta: "View selected work",
+    contact: "Get in touch",
+    currently: "Currently",
+    basedIn: "Based in",
+    lens: "decorative lens",
+  },
+  work: {
+    cursor: "View project →",
+    viewCaseStudy: "View case study",
+    readCaseStudy: "Read case study",
+    closeCaseStudy: "Close case study",
+    caseStudyRows: {
+      problem: "Problem",
+      challenge: "Challenge",
+      decision: "Decision",
+      implementation: "Implementation",
+      result: "Result",
+    },
+  },
+  experience: {
+    cursorOpen: "Highlights →",
+    cursorClose: "Close",
+    keyContributions: "Key contributions",
+  },
+  contact: {
+    prompt: "Have a project in mind?",
+    cv: "CV",
+    /** Memphis closing statement, one entry per line; the middle line is accented. */
+    closing: ["Let's build", "something", "great."],
+  },
+  variants: {
+    label: "Design variant",
+    glass: "Liquid Glass — dark · editorial · optical",
+    memphis: "Neo-Memphis — vivid · geometric · playful",
+  },
+};

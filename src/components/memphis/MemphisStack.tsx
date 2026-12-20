@@ -1,4 +1,4 @@
-import { engineering } from "@/content/content";
+import { getContent, type Locale } from "@/content/i18n";
 import SectionHeading from "@/components/sections/SectionHeading";
 import Reveal from "@/components/primitives/Reveal";
 
@@ -14,11 +14,12 @@ const CATEGORY_COLORS = [
  * glass pills, each family keyed by one accent color — capability
  * through categories and context, never percentage bars (§19).
  */
-export default function MemphisStack() {
+export default function MemphisStack({ lang }: { lang: Locale }) {
+  const { engineering, ui } = getContent(lang);
   return (
     <section id="capabilities" className="px-6 py-32 sm:px-12 lg:px-24 lg:py-44">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading index="03" title="Engineering" />
+        <SectionHeading index="03" title={ui.sections.engineering} />
         <div className="mt-16 grid gap-x-16 gap-y-12 sm:grid-cols-2">
           {engineering.map((group, i) => (
             <Reveal key={group.category} delay={i * 0.08}>

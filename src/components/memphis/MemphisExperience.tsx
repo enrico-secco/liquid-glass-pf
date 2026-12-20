@@ -1,4 +1,4 @@
-import { experience, about } from "@/content/content";
+import { getContent, type Locale } from "@/content/i18n";
 import SectionHeading from "@/components/sections/SectionHeading";
 import Reveal from "@/components/primitives/Reveal";
 import GlassSurface from "@/components/primitives/GlassSurface";
@@ -8,11 +8,12 @@ import GlassSurface from "@/components/primitives/GlassSurface";
  * numerals set the rhythm, a coral marker threads the entries, and each
  * role's detail lives in a floating glass panel.
  */
-export default function MemphisExperience() {
+export default function MemphisExperience({ lang }: { lang: Locale }) {
+  const { experience, about, ui } = getContent(lang);
   return (
     <section id="experience" className="px-6 py-32 sm:px-12 lg:px-24 lg:py-44">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading index="04" title="Experience" />
+        <SectionHeading index="04" title={ui.sections.experience} />
 
         <div className="mt-20 space-y-24">
           {experience.map((role, i) => (

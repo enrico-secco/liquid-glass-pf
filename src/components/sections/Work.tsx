@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { projects, type Project } from "@/content/content";
+import { type Project } from "@/content/content";
+import { getContent, type Content, type Locale } from "@/content/i18n";
 import Reveal, { EASE } from "@/components/primitives/Reveal";
 import GlassSurface from "@/components/primitives/GlassSurface";
 import SectionHeading from "@/components/sections/SectionHeading";
@@ -33,14 +34,16 @@ function GhostIndex({
  */
 function ProjectVisual({
   project,
+  ui,
   aspect,
 }: {
   project: Project;
+  ui: Content["ui"];
   aspect?: string;
 }) {
   return (
     <div
-      data-cursor="View project →"
+      data-cursor={ui.work.cursor}
       className="group relative w-full overflow-hidden"
       style={{
         borderRadius: "var(--radius-card)",
@@ -144,7 +147,7 @@ function ProjectVisual({
         className="glass absolute bottom-5 right-5 translate-y-2 rounded-full px-5 py-2.5 text-[13px] opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
         style={{ transitionTimingFunction: "var(--ease)" }}
       >
-        View case study{" "}
+        {ui.work.viewCaseStudy}{" "}
         <span aria-hidden className="text-(--accent)">
           →
         </span>
@@ -155,15 +158,22 @@ function ProjectVisual({
 
 /** Progressive disclosure of the case study. Exported for reuse by the
  *  Neo-Memphis variant. */
-export function CaseStudy({ project }: { project: Project }) {
+export function CaseStudy({
+  project,
+  ui,
+}: {
+  project: Project;
+  ui: Content["ui"];
+}) {
   const [open, setOpen] = useState(false);
   const reduced = useReducedMotion();
+  const labels = ui.work.caseStudyRows;
   const rows = [
-    ["Problem", project.caseStudy.problem],
-    ["Challenge", project.caseStudy.challenge],
-    ["Decision", project.caseStudy.decision],
-    ["Implementation", project.caseStudy.implementation],
-    ["Result", project.caseStudy.result],
+    [labels.problem, project.caseStudy.problem],
+    [labels.challenge, project.caseStudy.challenge],
+    [labels.decision, project.caseStudy.decision],
+    [labels.implementation, project.caseStudy.implementation],
+    [labels.result, project.caseStudy.result],
   ] as const;
 
   return (
@@ -173,7 +183,7 @@ export function CaseStudy({ project }: { project: Project }) {
         aria-expanded={open}
         className="chip cursor-pointer py-2 text-[13px] font-medium transition-colors duration-300 hover:text-(--fg)"
       >
-        {open ? "Close case study" : "Read case study"}{" "}
+        {open ? ui.work.closeCaseStudy : ui.work.readCaseStudy}{" "}
         <span aria-hidden className="text-(--accent)">
           {open ? "−" : "+"}
         </span>
@@ -211,9 +221,11 @@ export function CaseStudy({ project }: { project: Project }) {
 
 function ProjectMeta({
   project,
+  ui,
   titleClassName,
 }: {
   project: Project;
+  ui: Content["ui"];
   titleClassName?: string;
 }) {
   return (
@@ -243,7 +255,7 @@ function ProjectMeta({
         ))}
       </div>
       <p className="mt-3 text-sm text-(--muted)">{project.impact}</p>
-      <CaseStudy project={project} />
+      <CaseStudy project={project} ui={ui} />
     </div>
   );
 }
@@ -255,11 +267,12 @@ function ProjectMeta({
  * 03 — large visual field crossing the content grid, metadata beside it.
  * Same hierarchy and content everywhere; only the treatment changes.
  */
-export default function Work() {
+export default function Work({ lang }: { lang: Locale }) {
+  const { projects, ui } = getContent(lang);
   return (
     <section id="work" className="px-6 py-32 sm:px-12 lg:px-24 lg:py-44">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading index="01" title="Selected work" />
+        <SectionHeading index="01" title={ui.sections.work} />
 
         <div className="work-list mt-20 space-y-28 lg:space-y-44">
           {projects.map((project) => (
@@ -270,7 +283,7 @@ export default function Work() {
                     <GhostIndex className="-top-[0.55em] right-0">
                       {project.index}
                     </GhostIndex>
-                    <ProjectVisual project={project} />
+                    <ProjectVisual project={project} ui={ui} />
                     {/* Floating glass metadata — overlaps the visual instead
                         of sitting below it in a template row */}
                     <div className="relative z-10 -mt-10 sm:ml-8 sm:max-w-xl lg:-mt-20 lg:ml-14">
@@ -278,7 +291,7 @@ export default function Work() {
                         className="p-7 sm:p-8"
                         style={{ borderRadius: "var(--radius-card)" }}
                       >
-                        <ProjectMeta project={project} />
+                        <ProjectMeta project={project} ui={ui} />
                       </GlassSurface>
                     </div>
                   </div>
@@ -292,11 +305,12 @@ export default function Work() {
                     <div className="lg:col-span-7">
                       <ProjectMeta
                         project={project}
+                        ui={ui}
                         titleClassName="text-[clamp(1.9rem,4vw,3.2rem)] font-medium leading-tight tracking-[-0.02em]"
                       />
                     </div>
                     <div className="lg:col-span-4 lg:col-start-9 lg:mt-24">
-                      <ProjectVisual project={project} aspect="4 / 3.4" />
+                      <ProjectVisual project={project} ui={ui} aspect="4 / 3.4" />
                     </div>
                   </div>
                 )}
@@ -308,10 +322,10 @@ export default function Work() {
                     </GhostIndex>
                     {/* The visual field crosses the content grid to the left */}
                     <div className="lg:col-span-8 lg:-ml-16 xl:-ml-24">
-                      <ProjectVisual project={project} aspect="16 / 9.5" />
+                      <ProjectVisual project={project} ui={ui} aspect="16 / 9.5" />
                     </div>
                     <div className="lg:col-span-4">
-                      <ProjectMeta project={project} />
+                      <ProjectMeta project={project} ui={ui} />
                     </div>
                   </div>
                 )}
