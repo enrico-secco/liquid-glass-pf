@@ -184,6 +184,8 @@ function HeroGlassStack({ content }: { content: Content }) {
   );
 }
 
+const HERO_REST_OPACITY = 0.82;
+
 export default function Hero({ lang }: { lang: Locale }) {
   const content = getContent(lang);
   const { site, ui } = content;
@@ -205,8 +207,11 @@ export default function Hero({ lang }: { lang: Locale }) {
   const contentY = useTransform([scrollYProgress, still], ([p, s]: number[]) =>
     s ? 0 : p * -80,
   );
+  // Rests at 0.82, the tone production has always shown: Motion's
+  // scroll-linked fade used to start there by accident, and the design was
+  // approved on it. Fades out from there with the scroll.
   const contentOpacity = useTransform([scrollYProgress, still], ([p, s]: number[]) =>
-    s ? 1 : Math.max(0, 1 - p / 0.75),
+    HERO_REST_OPACITY * (s ? 1 : Math.max(0, 1 - p / 0.75)),
   );
   // "none" (not blur(0px)) at rest: any filter on this ancestor turns it
   // into a filtered layer + backdrop root for the glass inside it, which

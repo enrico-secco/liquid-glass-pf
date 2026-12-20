@@ -6,7 +6,7 @@ import VariantSwitch from "@/components/VariantSwitch";
 import Environment from "@/components/memphis/Environment";
 import { Circle, Dots, Ring, Semi, Triangle, ZigZag } from "@/components/memphis/MemphisShape";
 import GlassSurface from "@/components/primitives/GlassSurface";
-import { GlassPressLayer } from "@/components/primitives/glass-press";
+import { GlassPressLayer, PressChip } from "@/components/primitives/glass-press";
 import Reveal from "@/components/primitives/Reveal";
 import LivePreview from "@/components/work/LivePreview";
 import { BrowserShot, PhoneFrame } from "@/components/work/Frames";
@@ -319,14 +319,13 @@ function FeatureText({ feature }: { feature: Feature }) {
       </h3>
       <p className="mt-5 leading-relaxed text-(--muted)">{feature.body}</p>
       {feature.link && (
-        <a
+        <PressChip
           href={feature.link.href}
-          target="_blank"
-          rel="noopener"
-          className="chip mt-7 py-2 text-[13px] font-medium text-(--fg) transition-colors duration-300"
+          newTab
+          className="mt-7 py-2 text-[13px] font-medium text-(--fg) transition-colors duration-300"
         >
           {feature.link.label} <span aria-hidden className="text-(--accent)">↗</span>
-        </a>
+        </PressChip>
       )}
     </div>
   );

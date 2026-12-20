@@ -382,14 +382,16 @@ export function GlassButton({
 const MotionLink = motion.create(Link);
 
 /**
- * A chip that acts (Read case study): the kit's hover and press on a
- * chip instead of glass. Its fill is the layer that swells and wobbles,
+ * A chip that acts (Read case study, contact links, a case study's
+ * outbound link): the kit's hover and press on a chip instead of glass. Its fill is the layer that swells and wobbles,
  * and the press lets light in, as on the glass buttons.
  */
 export function PressChip({
   children,
   className,
   href,
+  plain,
+  newTab,
   onClick,
   ...rest
 }: {
@@ -397,6 +399,10 @@ export function PressChip({
   className?: string;
   /** A link when given, a button otherwise. */
   href?: string;
+  /** A plain <a> instead of next/link: files and other sites. */
+  plain?: boolean;
+  /** Opens in a new tab (implies plain). */
+  newTab?: boolean;
   onClick?: () => void;
   "aria-expanded"?: boolean;
 }) {
@@ -420,6 +426,18 @@ export function PressChip({
       <span className="relative inline-flex items-center gap-[inherit]">{children}</span>
     </>
   );
+  if (href && (plain || newTab)) {
+    return (
+      <motion.a
+        ref={ref as RefObject<HTMLAnchorElement>}
+        href={href}
+        {...(newTab ? { target: "_blank", rel: "noopener" } : {})}
+        {...shared}
+      >
+        {inner}
+      </motion.a>
+    );
+  }
   return href ? (
     <MotionLink ref={ref as RefObject<HTMLAnchorElement>} href={href} {...shared}>
       {inner}
