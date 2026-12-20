@@ -29,7 +29,10 @@ export default function Reveal({ children, className, delay = 0 }: Props) {
       }
       whileInView={
         reduced
-          ? { opacity: 1 }
+          ? // Reset y/filter explicitly: the server can't know the user's
+            // motion preference, so it renders the full-motion initial
+            // state (offset + blurred) and a fade alone would leave it.
+            { opacity: 1, y: 0, filter: "none" }
           : {
               opacity: 1,
               y: 0,
