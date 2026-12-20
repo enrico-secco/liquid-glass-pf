@@ -5,6 +5,7 @@ import "../globals.css";
 import Runtime from "@/components/Runtime";
 import LensFilter from "@/components/LensFilter";
 import Cursor from "@/components/Cursor";
+import MotionProvider from "@/components/MotionProvider";
 import { site } from "@/content/content";
 import {
   getContent,
@@ -144,7 +145,7 @@ export default function RootDocument({
         />
         <Runtime />
         <LensFilter />
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         <Cursor />
         <div aria-hidden className="grain" />
         <SpeedInsights />

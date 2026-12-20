@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import {
   motion,
+  useMotionValue,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -27,9 +28,7 @@ function MaskedLine({
     <span className={`block overflow-hidden ${className ?? ""}`}>
       <motion.span
         className="block"
-        initial={
-          reduced ? { opacity: 0 } : { y: "110%", filter: "blur(8px)" }
-        }
+        initial={{ y: "110%", filter: "blur(8px)" }}
         animate={
           reduced
             ? // Reset y/filter too: SSR renders the full-motion initial
@@ -59,7 +58,6 @@ function MaskedLine({
  */
 function HeroGlassStack({ content }: { content: Content }) {
   const { site, hero, ui } = content;
-  const reduced = useReducedMotion();
   const initials = site.name
     .split(" ")
     .map((w) => w[0])
@@ -68,7 +66,7 @@ function HeroGlassStack({ content }: { content: Content }) {
   return (
     <motion.div
       className="relative hidden lg:block"
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 32, filter: "blur(8px)" }}
+      initial={{ opacity: 0, y: 32, filter: "blur(8px)" }}
       animate={{
         opacity: 1,
         y: 0,
@@ -198,13 +196,23 @@ export default function Hero({ lang }: { lang: Locale }) {
     target: ref,
     offset: ["start start", "end start"],
   });
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, -80]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+  // Reduced motion holds the content still. It switches after mount through
+  // a motion value, so the server and client render the same style.
+  const still = useMotionValue(0);
+  useEffect(() => {
+    still.set(reduced ? 1 : 0);
+  }, [reduced, still]);
+  const contentY = useTransform([scrollYProgress, still], ([p, s]: number[]) =>
+    s ? 0 : p * -80,
+  );
+  const contentOpacity = useTransform([scrollYProgress, still], ([p, s]: number[]) =>
+    s ? 1 : Math.max(0, 1 - p / 0.75),
+  );
   // "none" (not blur(0px)) at rest: any filter on this ancestor turns it
   // into a filtered layer + backdrop root for the glass inside it, which
   // left the whole hero blurry in Chromium on macOS.
-  const contentBlur = useTransform(scrollYProgress, (p) => {
-    const px = Math.min(p / 0.75, 1) * 6;
+  const contentBlur = useTransform([scrollYProgress, still], ([p, s]: number[]) => {
+    const px = s ? 0 : Math.min(p / 0.75, 1) * 6;
     return px < 0.05 ? "none" : `blur(${px.toFixed(2)}px)`;
   });
 
@@ -228,11 +236,7 @@ export default function Hero({ lang }: { lang: Locale }) {
 
       <motion.div
         className="mx-auto w-full max-w-6xl"
-        style={
-          reduced
-            ? undefined
-            : { y: contentY, opacity: contentOpacity, filter: contentBlur }
-        }
+        style={{ y: contentY, opacity: contentOpacity, filter: contentBlur }}
       >
         <MaskedLine delay={0.15}>
           <span className="font-mono text-[13px] tracking-[0.2em] text-(--muted) uppercase">
@@ -259,7 +263,7 @@ export default function Hero({ lang }: { lang: Locale }) {
 
             <motion.div
               className="relative mt-10 flex items-center gap-8"
-              initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.72, ease: [...EASE] }}
             >

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   getContent,
   localeMeta,
@@ -30,7 +30,6 @@ export default function GlassNav({
   const { site, ui } = getContent(lang);
   const other: Locale = lang === "en" ? "pt" : "en";
   const otherHref = localizedPath(other, variant === "glass" ? "/" : "/memphis");
-  const reduced = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("");
 
@@ -62,7 +61,7 @@ export default function GlassNav({
   return (
     <motion.header
       className="fixed inset-x-0 top-4 z-40 flex justify-center px-4"
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y: -16 }}
+      initial={{ opacity: 0, y: -16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 0.5, ease: [...EASE] }}
     >

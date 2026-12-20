@@ -28,7 +28,7 @@ function MaskedLine({
     <span className={`block overflow-hidden ${className ?? ""}`}>
       <motion.span
         className="block"
-        initial={reduced ? { opacity: 0 } : { y: "110%", filter: "blur(8px)" }}
+        initial={{ y: "110%", filter: "blur(8px)" }}
         animate={reduced ? { opacity: 1, y: "0%", filter: "none" } : { y: "0%", filter: "blur(0px)", transitionEnd: { filter: "none" } }}
         transition={{ duration: 1.1, delay, ease: [...EASE] }}
       >
@@ -46,11 +46,10 @@ function MaskedLine({
  */
 function HeroComposition({ content }: { content: Content }) {
   const { hero, ui } = content;
-  const reduced = useReducedMotion();
   return (
     <motion.div
       className="relative hidden h-[26rem] lg:block"
-      initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
+      initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 1.2, delay: 0.8, ease: [...EASE] }}
     >
@@ -122,7 +121,6 @@ function HeroComposition({ content }: { content: Content }) {
 export default function MemphisHero({ lang }: { lang: Locale }) {
   const content = getContent(lang);
   const { site, ui } = content;
-  const reduced = useReducedMotion();
   const [first, last] = site.name.split(" ");
 
   return (
@@ -153,7 +151,7 @@ export default function MemphisHero({ lang }: { lang: Locale }) {
 
           <motion.div
             className="mt-12 flex items-center gap-8"
-            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.72, ease: [...EASE] }}
           >
