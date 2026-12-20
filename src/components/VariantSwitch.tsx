@@ -76,10 +76,16 @@ const VARIANTS = [
   },
 ] as const;
 
+type VariantKey = (typeof VARIANTS)[number]["key"];
+
 export default function VariantSwitch({
   current,
+  hrefs,
 }: {
-  current: (typeof VARIANTS)[number]["key"];
+  current: VariantKey;
+  /** Per-page targets — e.g. a case study maps /work/x ↔ /memphis/work/x.
+   *  Defaults to the two home pages. */
+  hrefs?: Record<VariantKey, string>;
 }) {
   return (
     <nav
@@ -91,7 +97,7 @@ export default function VariantSwitch({
         return (
           <Link
             key={key}
-            href={href}
+            href={hrefs?.[key] ?? href}
             title={label}
             aria-label={label}
             aria-current={active ? "page" : undefined}

@@ -245,9 +245,17 @@ export const clientProjects: ClientProject[] = [
   },
 ];
 
-/** Case study URL; links from the Memphis variant remember where to return. */
-export function caseStudyHref(slug: string, variant?: "memphis") {
-  return `/work/${slug}${variant === "memphis" ? "?from=memphis" : ""}`;
+export type CaseStudyVariant = "glass" | "memphis";
+
+/** Case study URL: each variant has its own route, so a visitor in the
+ *  Memphis world stays in it (/memphis/work/<slug>). */
+export function caseStudyHref(slug: string, variant?: CaseStudyVariant) {
+  return `${variant === "memphis" ? "/memphis" : ""}/work/${slug}`;
+}
+
+/** "Back to work" target: the client-work block of the same variant. */
+export function backToWorkHref(variant: CaseStudyVariant) {
+  return `${variant === "memphis" ? "/memphis" : "/"}#client-work`;
 }
 
 export function getClientProject(slug: string) {

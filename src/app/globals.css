@@ -597,7 +597,7 @@ button.glass:active {
 .memphis .phone-frame {
   background: var(--fg);
   border: 2px solid var(--fg);
-  box-shadow: 8px 8px 0 var(--accent);
+  box-shadow: 8px 8px 0 var(--phone-shadow, var(--accent));
 }
 
 @media (prefers-reduced-motion: reduce) {
