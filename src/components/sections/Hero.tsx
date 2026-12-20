@@ -32,7 +32,9 @@ function MaskedLine({
         }
         animate={
           reduced
-            ? { opacity: 1 }
+            ? // Reset y/filter too: SSR renders the full-motion initial
+              // state, so a fade alone leaves the line masked and blurred.
+              { opacity: 1, y: "0%", filter: "none" }
             : {
                 y: "0%",
                 filter: "blur(0px)",

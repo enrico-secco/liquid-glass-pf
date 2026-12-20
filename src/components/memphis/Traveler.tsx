@@ -5,7 +5,6 @@ import {
   useScroll,
   useSpring,
   useTransform,
-  useReducedMotion,
 } from "motion/react";
 
 /**
@@ -19,7 +18,9 @@ import {
  * reads as one evolving composition instead of stacked sections.
  */
 export default function Traveler() {
-  const reduced = useReducedMotion();
+  // Hidden under reduced motion by CSS (motion-safe), not by returning
+  // null: the server can't know the preference, so a JS check here made
+  // the client tree differ from the server HTML (hydration error #418).
   const { scrollYProgress } = useScroll();
   const p = useSpring(scrollYProgress, { stiffness: 90, damping: 28, mass: 1 });
 
@@ -32,12 +33,10 @@ export default function Traveler() {
     ["#ff5d4d", "#2b5cff", "#ff5d4d", "#ffc531"]
   );
 
-  if (reduced) return null;
-
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none fixed z-[5] hidden rounded-full lg:block"
+      className="pointer-events-none fixed z-[5] hidden rounded-full lg:motion-safe:block"
       style={{ top, left, width: size, height: size, background, opacity: 0.9 }}
     />
   );
