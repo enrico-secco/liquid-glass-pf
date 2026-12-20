@@ -55,11 +55,10 @@ export default function ShowcaseVisual({
       {/* Glass over the product. The live chip sits in the lower corner
           away from the phone (the top of a site is its logo and nav)… */}
       <span
-        className={`glass on-shot absolute bottom-14 flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[11px] sm:bottom-16 ${
+        className={`glass on-shot absolute bottom-14 flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] sm:bottom-16 ${
           phoneSide === "right" ? "left-4" : "right-4"
         }`}
       >
-        <span className="live-dot" aria-hidden />
         {copy.live}
         <span className="opacity-60">· {project.year}</span>
       </span>

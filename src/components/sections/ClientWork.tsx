@@ -13,7 +13,6 @@ export function ClientWorkHeading() {
       <SectionHeading index="02" title={copy.sectionTitle} />
       <Reveal>
         <p className="mt-6 max-w-xl leading-relaxed text-(--muted)">
-          <span className="live-dot mr-2.5 inline-block align-middle" aria-hidden />
           {copy.intro}
         </p>
       </Reveal>

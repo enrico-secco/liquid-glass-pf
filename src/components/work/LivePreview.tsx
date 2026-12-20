@@ -71,7 +71,6 @@ export default function LivePreview({ project }: { project: ClientProject }) {
                 onClick={open}
                 className="glass on-shot cursor-pointer rounded-full px-6 py-3 text-sm font-medium"
               >
-                <span className="live-dot mr-2.5 align-middle" aria-hidden />
                 {copy.open}
                 <span className="sr-only"> — {copy.hint}</span>
               </button>

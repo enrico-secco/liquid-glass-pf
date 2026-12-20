@@ -119,8 +119,7 @@ function Hero({ project, variant }: { project: ClientProject } & V) {
   return (
     <section className="px-6 pt-36 sm:px-12 lg:px-24 lg:pt-44">
       <div className="mx-auto max-w-6xl">
-        <p className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.18em] text-(--muted)">
-          <span className="live-dot" aria-hidden />
+        <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-(--muted)">
           {copy.eyebrow}
         </p>
         <h1
