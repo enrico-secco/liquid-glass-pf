@@ -199,7 +199,7 @@ export const about = {
   lead: "I care about the part of software people actually touch.",
   body: [
     "I've spent 6+ years on React, TypeScript and GraphQL, mostly modernizing old frontends and leading the technical side of projects companies depend on.",
-    "I also organize the GDG Londrina meetups, and I build sites for local businesses, including my dad's vehicle paperwork office.",
+    "I also organize the GDG Londrina meetups and build websites for local businesses.",
   ],
   facts: [
     {
