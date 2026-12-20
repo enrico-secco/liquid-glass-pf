@@ -63,7 +63,7 @@ export const clientWorkCopy = {
   eyebrow: "Client work",
   sectionTitle: "Client work",
   intro:
-    "I designed and built these two sites for businesses in Londrina. One of them is my dad's office. Both are live.",
+    "Two sites I designed and built for businesses in Londrina, both in production.",
   readCaseStudy: "Read case study",
   visitSite: "Visit site",
   backToWork: "Back to work",
@@ -90,7 +90,7 @@ export const clientProjects: ClientProject[] = [
     client: "Jipes.com.br",
     title: "Jipes.com.br, a jeep and 4x4 dealer",
     summary:
-      "A jeep dealer's site that shows the stock on the first screen in about 0.8 s on a cheap phone. The store runs it from its own panel.",
+      "A jeep dealer's site that shows the stock on the first screen in about 0.8 s on a low-end phone, managed by the store through its own panel.",
     url: "https://jipes.com.br",
     domain: "jipes.com.br",
     year: "2026",
@@ -109,8 +109,8 @@ export const clientProjects: ClientProject[] = [
       { value: "620 KB", label: "3D model, down from 2.8 MB (glTF + meshopt)" },
     ],
     context: [
-      "Jipes.com.br sells jeeps and 4x4s from a yard in Londrina. The site had to show real stock, with photos, prices and a WhatsApp button, on the first screen of a phone with weak 4G. The store also needed to add and edit cars without calling me.",
-      "My first version opened on the 3D Willys and took 3 to 5 s to load on a low-end phone. I moved the 3D to its own page and built the home around the stock, and the first screen dropped to about 0.8 s on the same phone.",
+      "Jipes.com.br sells jeeps and 4x4s from a yard in Londrina. The site had to show real stock, with photos, prices and a WhatsApp button, on the first screen of a phone with weak 4G. The store also needed to add and edit cars without depending on a developer.",
+      "The first version opened on the 3D Willys and took 3 to 5 s to load on a low-end phone. Moving the 3D to its own page and building the home around the stock brought the first screen to about 0.8 s on the same phone.",
     ],
     features: [
       {
@@ -188,7 +188,7 @@ export const clientProjects: ClientProject[] = [
     client: "Esio Secco Despachante",
     title: "Esio Secco Despachante, vehicle paperwork",
     summary:
-      "My dad's vehicle paperwork office in Londrina. Every button on the page opens WhatsApp with the request already typed.",
+      "A landing page for a Detran/PR vehicle paperwork office in Londrina. Every button opens WhatsApp with the request already written.",
     url: "https://esioseccodespachante.com.br",
     domain: "esioseccodespachante.com.br",
     year: "2026",
@@ -206,7 +206,7 @@ export const clientProjects: ClientProject[] = [
       { value: "1", label: "design system shared with Jipes.com.br" },
     ],
     context: [
-      "My dad's office has handled Detran/PR vehicle paperwork in Londrina since 1994. The old site was a 2018 WordPress install on shared hosting whose certificate didn't cover the domain, so visitors got a security warning. It also listed an e-mail address nobody read.",
+      "A Detran/PR vehicle paperwork office in Londrina, in business since 1994. The previous site was a 2018 WordPress install on shared hosting whose certificate didn't cover the domain, so visitors saw a security warning. It also listed an e-mail address the office didn't use.",
       "Customers already talked to the office on WhatsApp, so the new site sends them there with the right message.",
     ],
     features: [
