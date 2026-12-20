@@ -9,6 +9,7 @@ import {
   type Locale,
 } from "@/content/i18n";
 import { EASE } from "@/components/primitives/Reveal";
+import { GlassPressLayer, KIT_SPRING } from "@/components/primitives/glass-press";
 
 const SPRING = { type: "spring" as const, stiffness: 260, damping: 26, mass: 1 };
 
@@ -81,6 +82,7 @@ export default function GlassNav({
             "background-color 600ms var(--ease), box-shadow 600ms var(--ease)",
         }}
       >
+        <GlassPressLayer />
         <a
           href="#top"
           className="mr-2 text-sm font-medium tracking-tight sm:mr-4"
@@ -105,7 +107,8 @@ export default function GlassNav({
                     style={{
                       boxShadow: "inset 0 1px 0 rgba(255,255,255,0.18)",
                     }}
-                    transition={SPRING}
+                    // The kit's sliding lens: quick, with one small overshoot.
+                    transition={KIT_SPRING.slide}
                   />
                 )}
                 <a

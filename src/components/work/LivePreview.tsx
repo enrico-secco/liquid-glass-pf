@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { getImageProps } from "next/image";
 import type { ClientProject } from "@/content/client-work";
+import { GlassButton } from "@/components/primitives/glass-press";
 import { BrowserFrame } from "@/components/work/Frames";
 
 // The real site is rendered at a desktop width and scaled to fit, so the
@@ -79,14 +80,10 @@ export default function LivePreview({
               <img {...img} alt={img.alt} className="absolute inset-0 h-full w-full object-cover object-top" />
             </picture>
             <div className="absolute inset-0 flex items-end justify-center bg-linear-to-t from-black/45 to-transparent p-6 sm:items-center sm:bg-black/10 sm:bg-none">
-              <button
-                type="button"
-                onClick={open}
-                className="glass on-shot cursor-pointer rounded-full px-6 py-3 text-sm font-medium"
-              >
+              <GlassButton onShot onClick={open} className="px-6 py-3 text-sm font-medium">
                 {copy.open}
                 <span className="sr-only"> — {copy.hint}</span>
-              </button>
+              </GlassButton>
             </div>
           </>
         )}
@@ -109,13 +106,14 @@ export default function LivePreview({
                     }
               }
             />
-            <button
-              type="button"
+            {/* Top corner: the case-study panel overlaps the frame's bottom edge. */}
+            <GlassButton
+              onShot
               onClick={() => setLive(null)}
-              className="glass on-shot absolute bottom-3 right-3 cursor-pointer rounded-full px-4 py-1.5 font-mono text-[11px]"
+              className="absolute right-3 top-3 px-4 py-1.5 font-mono text-[11px]"
             >
               {copy.close}
-            </button>
+            </GlassButton>
           </>
         )}
       </div>

@@ -6,6 +6,7 @@ import VariantSwitch from "@/components/VariantSwitch";
 import Environment from "@/components/memphis/Environment";
 import { Circle, Dots, Ring, Semi, Triangle, ZigZag } from "@/components/memphis/MemphisShape";
 import GlassSurface from "@/components/primitives/GlassSurface";
+import { GlassPressLayer } from "@/components/primitives/glass-press";
 import Reveal from "@/components/primitives/Reveal";
 import LivePreview from "@/components/work/LivePreview";
 import { BrowserShot, PhoneFrame } from "@/components/work/Frames";
@@ -98,6 +99,7 @@ function Header({ project, variant, lang }: { project: ClientProject } & V) {
   return (
     <header className="fixed inset-x-0 top-4 z-40 flex justify-center px-4">
       <nav className="glass flex items-center gap-0.5 rounded-full py-1.5 pl-4 pr-1.5 sm:gap-1 sm:pl-5">
+        <GlassPressLayer />
         <Link
           href={localizedPath(lang, variant === "memphis" ? "/memphis" : "/")}
           className="mr-2 text-sm font-medium tracking-tight sm:mr-3"

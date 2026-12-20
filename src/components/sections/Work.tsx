@@ -144,7 +144,7 @@ function ProjectVisual({
       </div>
       {/* Glass control materializes over the visual on hover */}
       <div
-        className="glass absolute bottom-5 right-5 translate-y-2 rounded-full px-5 py-2.5 text-[13px] opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
+        className="glass glass-drop absolute bottom-5 right-5 translate-y-2 rounded-full px-5 py-2.5 text-[13px] opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
         style={{ transitionTimingFunction: "var(--ease)" }}
       >
         {ui.work.viewCaseStudy}{" "}

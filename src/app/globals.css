@@ -293,24 +293,66 @@ button.glass:active {
 .glass-button:active > .glass-button__body {
   background: var(--glass-bg-strong);
 }
+/* Over a screenshot the label sits beside the glass, not inside it, so
+   it takes the .on-shot colour here. */
+.glass-button--on-shot {
+  color: #f2f2f4;
+}
+.memphis .glass-button--on-shot {
+  color: var(--fg);
+}
+
+/* A glass chip that materializes on hover lands like a drop: width and
+   height overshoot out of phase (the kit's hover springs, as keyframes). */
+@keyframes glass-drop {
+  0% { scale: 0.95 0.95; }
+  22% { scale: 1.035 1; }
+  40% { scale: 0.99 1.03; }
+  58% { scale: 1.01 0.995; }
+  76% { scale: 0.998 1.006; }
+  100% { scale: 1 1; }
+}
+.group:hover .glass-drop,
+.group:focus-visible .glass-drop {
+  animation: glass-drop 700ms linear both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .glass-drop,
+  .group:focus-visible .glass-drop {
+    animation: none;
+  }
+}
 /* The light of a press. __light: soft white where the press is held.
-   __flash: light let in at the press; screen brightens what is there and
+   __flash (buttons only): light let in at the press; screen brightens what is there and
    keeps its colour, then it fades as it spreads. */
-.glass-button__light,
-.glass-button__flash {
+/* A surface's press layer (GlassPressLayer): fills its glass, under the
+   content (z-index -1 stays inside the glass's own stacking context). */
+.glass-press {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  --light-a: 0.2;
+}
+.memphis .glass-press {
+  --light-a: 0.45;
+}
+.glass-press__light,
+.glass-press__flash {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
 }
-.glass-button__light {
+.glass-press__light {
   background: radial-gradient(
     circle calc(var(--lr, 90) * 1px) at var(--lx, 50%) var(--ly, 50%),
     rgb(255 255 255 / calc(var(--light, 0) * var(--light-a))),
     transparent 100%
   );
 }
-.glass-button__flash {
+.glass-press__flash {
   mix-blend-mode: screen;
   background: radial-gradient(
     circle calc(var(--fr, 60) * 1px) at var(--lx, 50%) var(--ly, 50%),
