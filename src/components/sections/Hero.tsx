@@ -64,12 +64,8 @@ function HeroGlassStack({ content }: { content: Content }) {
     .join("");
 
   return (
-    // isolate: the backlight below sits at -z-10 and must stay inside this
-    // box. Without a stacking context it drops behind the page background
-    // once the entrance's filter is gone, and the glass loses its colour.
-    // (isolation is not a Backdrop Root, so the glass still sees the page.)
     <motion.div
-      className="relative isolate hidden lg:block"
+      className="relative hidden lg:block"
       initial={{ opacity: 0, y: 32, filter: "blur(8px)" }}
       animate={{
         opacity: 1,
@@ -238,8 +234,14 @@ export default function Hero({ lang }: { lang: Locale }) {
         }}
       />
 
+      {/* isolate: the backlights inside (behind the CTA and behind the
+          glass cards) sit at -z-10 and must stay in this box. Without a
+          stacking context they drop behind the page background whenever
+          the content rests at full opacity, and come back as soon as the
+          scroll-out fade starts. Isolation is not a Backdrop Root, so the
+          glass still samples the page. */}
       <motion.div
-        className="mx-auto w-full max-w-6xl"
+        className="isolate mx-auto w-full max-w-6xl"
         style={{ y: contentY, opacity: contentOpacity, filter: contentBlur }}
       >
         <MaskedLine delay={0.15}>
