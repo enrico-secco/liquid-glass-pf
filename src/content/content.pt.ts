@@ -11,9 +11,9 @@ export const content: Content = {
     ...enSite,
     role: "Engenheiro Frontend Sênior",
     statement:
-      "Desenvolvo interfaces web e me importo com o quanto elas são rápidas e agradáveis de usar.",
+      "Desenvolvo interfaces web e cuido para que carreguem rápido e sejam boas de usar.",
     description:
-      "Engenheiro Frontend Sênior com mais de 6 anos de React, TypeScript e GraphQL, hoje no replatform do ecommerce da Wiley. Antes disso, plataformas de health-tech na Solus Saúde.",
+      "Engenheiro Frontend Sênior com mais de 6 anos de React, TypeScript e GraphQL, hoje no replatform do ecommerce da Wiley. Antes, atuou em plataformas de health-tech na Solus Saúde.",
     nav: [
       { label: "Projetos", href: "#work" },
       { label: "Clientes", href: "#client-work" },
@@ -29,7 +29,7 @@ export const content: Content = {
     location: "Brasil · Remoto",
     stack: ["React", "TypeScript", "Next.js", "GraphQL"],
     stats: [
-      { value: "6+", label: "anos construindo para a web" },
+      { value: "6+", label: "anos de desenvolvimento web" },
       { value: "90%", label: "menos custo operacional no ecommerce da Wiley" },
     ],
   },
@@ -79,7 +79,7 @@ export const content: Content = {
         implementation:
           "Liderei o desenvolvimento e fiz a integração de pagamentos, que reduziu os problemas com pagamento em 30%.",
         result:
-          "As vendas de planos subiram 15%, e comprar um ficou mais simples.",
+          "As vendas de planos subiram 15% e a compra ficou mais simples.",
       },
       placeholder: false,
     },
@@ -171,9 +171,9 @@ export const content: Content = {
   ],
 
   about: {
-    lead: "Me importo com a parte do software que as pessoas usam de verdade.",
+    lead: "O que mais me interessa é a parte do software que as pessoas de fato usam.",
     body: [
-      "Trabalho há mais de 6 anos com React, TypeScript e GraphQL, quase sempre modernizando frontends antigos e liderando a parte técnica de projetos dos quais as empresas dependem.",
+      "Trabalho há mais de 6 anos com React, TypeScript e GraphQL, quase sempre modernizando frontends antigos e liderando a parte técnica de projetos críticos para o negócio.",
       "Também organizo os meetups do GDG Londrina e desenvolvo sites para empresas locais.",
     ],
     facts: [
@@ -226,7 +226,7 @@ export const content: Content = {
     contact: {
       prompt: "Tem um projeto em mente?",
       cv: "CV",
-      closing: ["Vamos criar", "algo", "incrível."],
+      closing: ["Vamos tirar", "sua ideia", "do papel."],
     },
     variants: {
       label: "Variante de design",
