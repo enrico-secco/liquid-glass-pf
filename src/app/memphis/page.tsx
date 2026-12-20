@@ -5,6 +5,7 @@ import Environment from "@/components/memphis/Environment";
 import Traveler from "@/components/memphis/Traveler";
 import MemphisHero from "@/components/memphis/MemphisHero";
 import MemphisWork from "@/components/memphis/MemphisWork";
+import MemphisClientWork from "@/components/memphis/MemphisClientWork";
 import MemphisStack from "@/components/memphis/MemphisStack";
 import MemphisExperience from "@/components/memphis/MemphisExperience";
 import MemphisContact from "@/components/memphis/MemphisContact";
@@ -30,6 +31,7 @@ export default function MemphisPage() {
       <main className="relative z-10">
         <MemphisHero />
         <MemphisWork />
+        <MemphisClientWork />
         <MemphisStack />
         <MemphisExperience />
         <MemphisContact />
