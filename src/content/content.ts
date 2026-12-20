@@ -40,8 +40,10 @@ export const site = {
     "Senior Frontend Engineer with 6+ years of experience in React, TypeScript and GraphQL — driving frontend modernization, leading technical initiatives and contributing to scalable architectures for business-critical systems.",
   nav: [
     { label: "Work", href: "#work" },
+    { label: "Clients", href: "#client-work" },
     { label: "Experience", href: "#experience" },
-    { label: "About", href: "#about" },
+    // Hidden below `sm`: five items don't fit a 360 px phone.
+    { label: "About", href: "#about", hideOnMobile: true },
     { label: "Contact", href: "#contact" },
   ],
   socials: [

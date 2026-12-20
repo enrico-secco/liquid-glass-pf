@@ -12,7 +12,7 @@ export default function MemphisExperience() {
   return (
     <section id="experience" className="px-6 py-32 sm:px-12 lg:px-24 lg:py-44">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading index="03" title="Experience" />
+        <SectionHeading index="04" title="Experience" />
 
         <div className="mt-20 space-y-24">
           {experience.map((role, i) => (

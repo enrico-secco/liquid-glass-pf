@@ -7,6 +7,7 @@ import {
   about,
 } from "@/content/content";
 import { cv } from "@/content/cv";
+import { clientProjects, clientWorkCopy } from "@/content/client-work";
 
 /**
  * Markdown rendition of the portfolio for LLMs and agents — served at
@@ -61,6 +62,28 @@ export function portfolioMarkdown(): string {
       "",
       `**Result.** ${cs.result}`,
       ""
+    );
+  }
+
+  push(`## ${clientWorkCopy.eyebrow}`, "", clientWorkCopy.intro, "");
+  for (const p of clientProjects) {
+    push(
+      `### ${p.title}`,
+      "",
+      p.summary,
+      "",
+      `- Live site: ${p.url}`,
+      `- Case study: ${site.url}/work/${p.slug}`,
+      `- Year: ${p.year}`,
+      `- Role: ${p.role}`,
+      `- Type: ${p.type}`,
+      `- Tech: ${p.tech.join(", ")}`,
+      ...p.stats.map((s) => `- ${s.value}: ${s.label}`),
+      "",
+      ...p.context.flatMap((c) => [c, ""]),
+      ...p.features.flatMap((f) => [`**${f.title}.** ${f.body}`, ""]),
+      ...(p.architecture ?? []).map((a) => `- ${a.label}: ${a.value}`),
+      ...(p.architecture ? [""] : [])
     );
   }
 

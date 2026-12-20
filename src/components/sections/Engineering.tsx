@@ -10,7 +10,7 @@ export default function Engineering() {
   return (
     <section id="capabilities" className="px-6 py-32 sm:px-12 lg:px-24 lg:py-44">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading index="02" title="Engineering" />
+        <SectionHeading index="03" title="Engineering" />
         <div className="mt-16 grid gap-x-16 gap-y-14 sm:grid-cols-2">
           {engineering.map((group, i) => (
             <Reveal key={group.category} delay={i * 0.08}>
