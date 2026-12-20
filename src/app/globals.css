@@ -658,3 +658,30 @@ button.glass:active {
   }
 }
 } /* end @layer components (client work) */
+
+/* PressChip: a chip with the kit's hover and press. The chip's own fill
+   moves to __body so it can swell past the label; the element keeps the
+   chip's type and padding. Unlayered and after .memphis .chip on purpose. */
+.chip.chip-press,
+.memphis .chip.chip-press {
+  position: relative;
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+.chip-press__body {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  isolation: isolate;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --light-a: 0.16;
+}
+.memphis .chip-press__body {
+  background: rgba(27, 29, 46, 0.05);
+  border-color: rgba(27, 29, 46, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --light-a: 0.3;
+}

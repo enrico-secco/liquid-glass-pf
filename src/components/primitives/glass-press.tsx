@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   useEffect,
   useRef,
@@ -374,6 +375,58 @@ export function GlassButton({
     >
       <GlassBody body={body} className={onShot ? "on-shot" : undefined} />
       <span className="relative inline-flex items-center gap-[inherit]">{children}</span>
+    </motion.button>
+  );
+}
+
+const MotionLink = motion.create(Link);
+
+/**
+ * A chip that acts (Read case study): the kit's hover and press on a
+ * chip instead of glass. Its fill is the layer that swells and wobbles,
+ * and the press lets light in, as on the glass buttons.
+ */
+export function PressChip({
+  children,
+  className,
+  href,
+  onClick,
+  ...rest
+}: {
+  children: ReactNode;
+  className?: string;
+  /** A link when given, a button otherwise. */
+  href?: string;
+  onClick?: () => void;
+  "aria-expanded"?: boolean;
+}) {
+  const ref = useRef<HTMLElement>(null);
+  const { scale, body, handlers } = useGlassButton(ref);
+  const shared = {
+    ...rest,
+    ...handlers,
+    style: { scale },
+    className: `chip chip-press glass-button cursor-pointer select-none ${className ?? ""}`,
+  };
+  const inner = (
+    <>
+      <motion.span
+        aria-hidden
+        className="chip-press__body"
+        style={{ scaleX: body.scaleX, scaleY: body.scaleY, ...body.vars }}
+      >
+        <PressLight />
+      </motion.span>
+      <span className="relative inline-flex items-center gap-[inherit]">{children}</span>
+    </>
+  );
+  return href ? (
+    <MotionLink ref={ref as RefObject<HTMLAnchorElement>} href={href} {...shared}>
+      {inner}
+    </MotionLink>
+  ) : (
+    <motion.button ref={ref as RefObject<HTMLButtonElement>} type="button" onClick={onClick} {...shared}>
+      {inner}
     </motion.button>
   );
 }
