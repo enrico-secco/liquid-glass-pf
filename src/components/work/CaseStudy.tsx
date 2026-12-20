@@ -103,10 +103,10 @@ function Header({ project, variant, lang }: { project: ClientProject } & V) {
         <Link
           href={localizedPath(lang, variant === "memphis" ? "/memphis" : "/")}
           className="mr-2 text-sm font-medium tracking-tight sm:mr-3"
-          aria-label={site.name}
         >
           {site.name.split(" ").map((w) => w[0]).join("")}
           <span className="text-(--accent)">.</span>
+          <span className="sr-only"> {site.name}</span>
         </Link>
         <a
           href={backToWorkHref(variant, lang)}
@@ -131,11 +131,11 @@ function Header({ project, variant, lang }: { project: ClientProject } & V) {
           href={caseStudyHref(project.slug, variant, other)}
           hrefLang={localeMeta[other].htmlLang}
           lang={localeMeta[other].htmlLang}
-          aria-label={ui.language.switchLabel}
           title={ui.language.switchLabel}
           className="block rounded-full px-2 py-2 font-mono text-[11px] tracking-[0.12em] text-(--muted) transition-colors duration-300 hover:text-(--fg) sm:px-3"
         >
           {ui.language.switchTo}
+          <span className="sr-only">, {ui.language.switchLabel}</span>
         </a>
       </nav>
     </header>

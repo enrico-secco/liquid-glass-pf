@@ -85,10 +85,10 @@ export default function GlassNav({
         <a
           href="#top"
           className="mr-2 text-sm font-medium tracking-tight sm:mr-4"
-          aria-label={site.name}
         >
           {site.name.split(" ").map((w) => w[0]).join("")}
           <span className="text-(--accent)">.</span>
+          <span className="sr-only"> {site.name}</span>
         </a>
 
         <ul className="flex items-center">
@@ -130,7 +130,6 @@ export default function GlassNav({
           href={otherHref}
           hrefLang={localeMeta[other].htmlLang}
           lang={localeMeta[other].htmlLang}
-          aria-label={ui.language.switchLabel}
           title={ui.language.switchLabel}
           onClick={(e) => {
             // Followed by the browser after this handler runs.
@@ -139,6 +138,7 @@ export default function GlassNav({
           className="block rounded-full px-2 py-2 font-mono text-[11px] tracking-[0.12em] text-(--muted) transition-colors duration-300 hover:text-(--fg) sm:px-3"
         >
           {ui.language.switchTo}
+          <span className="sr-only">, {ui.language.switchLabel}</span>
         </a>
       </motion.nav>
     </motion.header>
