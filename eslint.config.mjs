@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored Liquid Glass UI kit: copied verbatim from the registry and
+    // never edited (the kit's own rule), so it is not held to our lint rules.
+    "src/components/liquid-glass/**",
   ]),
 ]);
 
