@@ -153,7 +153,7 @@ function Stats({ project }: { project: ClientProject }) {
             <div key={s.label}>
               <dt className="sr-only">{s.label}</dt>
               <dd>
-                <span className="block text-[clamp(2rem,4vw,3rem)] font-medium tracking-[-0.03em]">
+                <span className="block whitespace-nowrap text-[clamp(2rem,3.4vw,2.75rem)] font-medium tracking-[-0.03em]">
                   {s.value}
                 </span>
                 <span className="mt-2 block max-w-[16rem] text-sm leading-relaxed text-(--muted)">
