@@ -8,7 +8,8 @@
   --bg: #050506;
   --fg: #f2f2f4;
   --muted: rgba(242, 242, 244, 0.58);
-  --faint: rgba(242, 242, 244, 0.32);
+  /* 0.5: 4.9:1 on the ground, enough for the small labels that use it. */
+  --faint: rgba(242, 242, 244, 0.5);
 
   /* One accent. Warm light — "light passing through the interface". */
   --accent: #e3b271;
@@ -92,9 +93,10 @@ body {
   --bg: #f2efe6; /* warm cream — dominant neutral */
   --fg: #1b1d2e; /* ink navy */
   --muted: rgba(27, 29, 46, 0.64);
-  --faint: rgba(27, 29, 46, 0.4);
-  --accent: #ff5d4d; /* coral — primary accent */
-  --accent-soft: rgba(255, 93, 77, 0.14);
+  /* 0.65: 4.9:1 on the cream, enough for the small labels that use it. */
+  --faint: rgba(27, 29, 46, 0.65);
+  --accent: #f2503f; /* coral, primary accent: 3:1 on the cream for large type */
+  --accent-soft: rgba(242, 80, 63, 0.14);
   --m-blue: #2b5cff;
   --m-yellow: #ffc531;
   --m-teal: #21b39b;
