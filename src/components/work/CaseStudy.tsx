@@ -6,6 +6,7 @@ import VariantSwitch from "@/components/VariantSwitch";
 import Environment from "@/components/memphis/Environment";
 import { Circle, Dots, Ring, Semi, Triangle, ZigZag } from "@/components/memphis/MemphisShape";
 import GlassSurface from "@/components/primitives/GlassSurface";
+import { GlassPressLayer, PressChip } from "@/components/primitives/glass-press";
 import Reveal from "@/components/primitives/Reveal";
 import LivePreview from "@/components/work/LivePreview";
 import { BrowserShot, PhoneFrame } from "@/components/work/Frames";
@@ -98,13 +99,14 @@ function Header({ project, variant, lang }: { project: ClientProject } & V) {
   return (
     <header className="fixed inset-x-0 top-4 z-40 flex justify-center px-4">
       <nav className="glass flex items-center gap-0.5 rounded-full py-1.5 pl-4 pr-1.5 sm:gap-1 sm:pl-5">
+        <GlassPressLayer />
         <Link
           href={localizedPath(lang, variant === "memphis" ? "/memphis" : "/")}
           className="mr-2 text-sm font-medium tracking-tight sm:mr-3"
-          aria-label={site.name}
         >
           {site.name.split(" ").map((w) => w[0]).join("")}
           <span className="text-(--accent)">.</span>
+          <span className="sr-only"> {site.name}</span>
         </Link>
         <a
           href={backToWorkHref(variant, lang)}
@@ -129,11 +131,11 @@ function Header({ project, variant, lang }: { project: ClientProject } & V) {
           href={caseStudyHref(project.slug, variant, other)}
           hrefLang={localeMeta[other].htmlLang}
           lang={localeMeta[other].htmlLang}
-          aria-label={ui.language.switchLabel}
           title={ui.language.switchLabel}
           className="block rounded-full px-2 py-2 font-mono text-[11px] tracking-[0.12em] text-(--muted) transition-colors duration-300 hover:text-(--fg) sm:px-3"
         >
           {ui.language.switchTo}
+          <span className="sr-only">, {ui.language.switchLabel}</span>
         </a>
       </nav>
     </header>
@@ -317,14 +319,13 @@ function FeatureText({ feature }: { feature: Feature }) {
       </h3>
       <p className="mt-5 leading-relaxed text-(--muted)">{feature.body}</p>
       {feature.link && (
-        <a
+        <PressChip
           href={feature.link.href}
-          target="_blank"
-          rel="noopener"
-          className="chip mt-7 py-2 text-[13px] font-medium text-(--fg) transition-colors duration-300"
+          newTab
+          className="mt-7 py-2 text-[13px] font-medium text-(--fg) transition-colors duration-300"
         >
           {feature.link.label} <span aria-hidden className="text-(--accent)">↗</span>
-        </a>
+        </PressChip>
       )}
     </div>
   );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getContent, localizedPath, type Locale } from "@/content/i18n";
+import { GlassPressLayer } from "@/components/primitives/glass-press";
 
 /**
  * Variant switcher as material swatches (theme-switcher pattern: the
@@ -88,6 +89,7 @@ export default function VariantSwitch({
       aria-label={ui.variants.label}
       className="glass fixed bottom-4 right-4 z-40 flex items-center gap-1.5 rounded-full p-1.5 lg:bottom-auto lg:right-6 lg:top-5"
     >
+      <GlassPressLayer />
       {VARIANTS.map(({ key, path, Swatch }) => {
         const active = key === current;
         const href = hrefs?.[key] ?? localizedPath(lang, path);

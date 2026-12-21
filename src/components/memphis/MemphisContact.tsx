@@ -1,7 +1,7 @@
 import { getContent, type Locale } from "@/content/i18n";
 import Reveal from "@/components/primitives/Reveal";
 import GlassSurface from "@/components/primitives/GlassSurface";
-import MagneticButton from "@/components/primitives/MagneticButton";
+import { PressChip } from "@/components/primitives/glass-press";
 import { Circle, Squiggle } from "@/components/memphis/MemphisShape";
 
 /**
@@ -52,21 +52,25 @@ export default function MemphisContact({ lang }: { lang: Locale }) {
                 {site.email}
               </a>
               <nav className="flex items-center gap-2">
+                {/* The kit's press, not magnetism: the magnet is kept
+                    for the primary CTA, as in the dark variant. */}
                 {site.socials.map((social) => (
-                  <MagneticButton
+                  <PressChip
                     key={social.label}
                     href={social.href}
-                    className="chip px-4 py-2 text-[13px] font-medium text-(--fg)"
+                    plain
+                    className="px-4 py-2 text-[13px] font-medium text-(--fg)"
                   >
                     {social.label}
-                  </MagneticButton>
+                  </PressChip>
                 ))}
-                <MagneticButton
+                <PressChip
                   href={site.cv}
-                  className="chip px-4 py-2 text-[13px] font-medium text-(--fg)"
+                  plain
+                  className="px-4 py-2 text-[13px] font-medium text-(--fg)"
                 >
                   {ui.contact.cv}
-                </MagneticButton>
+                </PressChip>
               </nav>
             </GlassSurface>
           </Reveal>

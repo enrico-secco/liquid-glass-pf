@@ -59,7 +59,7 @@ export default function ShowcaseVisual({
           mid-frame on hover / focus */}
       <span
         aria-hidden
-        className="glass on-shot absolute left-1/2 top-[calc(50%-1.25rem)] -translate-x-1/2 -translate-y-1/2 scale-95 whitespace-nowrap rounded-full px-5 py-2.5 text-[13px] opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+        className="glass on-shot glass-drop absolute left-1/2 top-[calc(50%-1.25rem)] -translate-x-1/2 -translate-y-1/2 scale-95 whitespace-nowrap rounded-full px-5 py-2.5 text-[13px] opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
         style={{ transitionTimingFunction: "var(--ease)" }}
       >
         {copy.readCaseStudy} <span className="text-(--accent)">→</span>

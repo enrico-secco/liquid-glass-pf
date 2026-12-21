@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { caseStudyHref, getClientWork, type ClientProject } from "@/content/client-work";
 import type { Locale } from "@/content/i18n";
 import Reveal from "@/components/primitives/Reveal";
 import ShowcaseVisual from "@/components/work/ShowcaseVisual";
 import SectionHeading from "@/components/sections/SectionHeading";
+import { PressChip } from "@/components/primitives/glass-press";
 
 /** Section heading shared by both variants: its own chapter (02), apart
  *  from the employer projects in "Selected work", with a live signal. */
@@ -46,12 +46,12 @@ export function ClientProjectMeta({
         ))}
       </div>
       <div className="mt-7 flex flex-wrap items-center gap-3">
-        <Link
+        <PressChip
           href={caseStudyHref(project.slug, variant, lang)}
-          className="chip py-2 text-[13px] font-medium transition-colors duration-300 hover:text-(--fg)"
+          className="py-2 text-[13px] font-medium transition-colors duration-300 hover:text-(--fg)"
         >
           {copy.readCaseStudy} <span aria-hidden className="text-(--accent)">→</span>
-        </Link>
+        </PressChip>
         <a
           href={project.url}
           target="_blank"

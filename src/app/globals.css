@@ -281,6 +281,89 @@ button.glass:active {
   transition: opacity var(--motion-medium) var(--ease);
 }
 
+/* Glass button (MagneticButton glass): the glass is its own layer behind
+   the label, so it can swell past it and wobble (kit-style hover). */
+.glass-button__body {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  --light-a: 0.16;
+}
+.memphis .glass-button__body {
+  --light-a: 0.3;
+}
+.glass-button:active > .glass-button__body {
+  background: var(--glass-bg-strong);
+}
+/* Over a screenshot the label sits beside the glass, not inside it, so
+   it takes the .on-shot colour here. */
+.glass-button--on-shot {
+  color: #f2f2f4;
+}
+.memphis .glass-button--on-shot {
+  color: var(--fg);
+}
+
+/* A glass chip that materializes on hover lands like a drop: width and
+   height overshoot out of phase (the kit's hover springs, as keyframes). */
+@keyframes glass-drop {
+  0% { scale: 0.95 0.95; }
+  22% { scale: 1.035 1; }
+  40% { scale: 0.99 1.03; }
+  58% { scale: 1.01 0.995; }
+  76% { scale: 0.998 1.006; }
+  100% { scale: 1 1; }
+}
+.group:hover .glass-drop,
+.group:focus-visible .glass-drop {
+  animation: glass-drop 700ms linear both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .glass-drop,
+  .group:focus-visible .glass-drop {
+    animation: none;
+  }
+}
+/* The light of a press. __light: soft white where the press is held.
+   __flash (buttons only): light let in at the press; screen brightens what is there and
+   keeps its colour, then it fades as it spreads. */
+/* A surface's press layer (GlassPressLayer): fills its glass, under the
+   content (z-index -1 stays inside the glass's own stacking context). */
+.glass-press {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  --light-a: 0.2;
+}
+.memphis .glass-press {
+  --light-a: 0.45;
+}
+.glass-press__light,
+.glass-press__flash {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.glass-press__light {
+  background: radial-gradient(
+    circle calc(var(--lr, 90) * 1px) at var(--lx, 50%) var(--ly, 50%),
+    rgb(255 255 255 / calc(var(--light, 0) * var(--light-a))),
+    transparent 100%
+  );
+}
+.glass-press__flash {
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle calc(var(--fr, 60) * 1px) at var(--lx, 50%) var(--ly, 50%),
+    rgb(255 255 255 / min(0.62, calc(var(--flash, 0) * 0.5))),
+    rgb(255 255 255 / min(0.3, calc(var(--flash, 0) * 0.24))) 50%,
+    transparent 100%
+  );
+}
+
 /* ---------------------------------------------------------------------------
    Film grain — one fixed layer for the whole page, kills banding. Spec §5.1
 --------------------------------------------------------------------------- */
@@ -577,3 +660,30 @@ button.glass:active {
   }
 }
 } /* end @layer components (client work) */
+
+/* PressChip: a chip with the kit's hover and press. The chip's own fill
+   moves to __body so it can swell past the label; the element keeps the
+   chip's type and padding. Unlayered and after .memphis .chip on purpose. */
+.chip.chip-press,
+.memphis .chip.chip-press {
+  position: relative;
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+.chip-press__body {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  isolation: isolate;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --light-a: 0.16;
+}
+.memphis .chip-press__body {
+  background: rgba(27, 29, 46, 0.05);
+  border-color: rgba(27, 29, 46, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --light-a: 0.3;
+}

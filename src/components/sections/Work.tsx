@@ -6,6 +6,7 @@ import { type Project } from "@/content/content";
 import { getContent, type Content, type Locale } from "@/content/i18n";
 import Reveal, { EASE } from "@/components/primitives/Reveal";
 import GlassSurface from "@/components/primitives/GlassSurface";
+import { PressChip } from "@/components/primitives/glass-press";
 import SectionHeading from "@/components/sections/SectionHeading";
 
 /** Oversized ghost numeral — compositional, almost invisible, breaks the
@@ -144,7 +145,7 @@ function ProjectVisual({
       </div>
       {/* Glass control materializes over the visual on hover */}
       <div
-        className="glass absolute bottom-5 right-5 translate-y-2 rounded-full px-5 py-2.5 text-[13px] opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
+        className="glass glass-drop absolute bottom-5 right-5 translate-y-2 rounded-full px-5 py-2.5 text-[13px] opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
         style={{ transitionTimingFunction: "var(--ease)" }}
       >
         {ui.work.viewCaseStudy}{" "}
@@ -178,16 +179,16 @@ export function CaseStudy({
 
   return (
     <div className="mt-6">
-      <button
+      <PressChip
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="chip cursor-pointer py-2 text-[13px] font-medium transition-colors duration-300 hover:text-(--fg)"
+        className="py-2 text-[13px] font-medium transition-colors duration-300 hover:text-(--fg)"
       >
         {open ? ui.work.closeCaseStudy : ui.work.readCaseStudy}{" "}
         <span aria-hidden className="text-(--accent)">
           {open ? "−" : "+"}
         </span>
-      </button>
+      </PressChip>
       <AnimatePresence initial={false}>
         {open && (
           <motion.div

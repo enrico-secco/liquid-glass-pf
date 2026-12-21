@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect } from "react";
 import {
   motion,
+  useMotionValue,
   useScroll,
   useTransform,
   useReducedMotion,
@@ -20,8 +22,17 @@ import {
 export default function AmbientLight() {
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll();
-  const cool = useTransform(scrollYProgress, [0, 0.3, 0.65, 1], [1, 0.35, 0.25, 0.65]);
-  const warm = useTransform(scrollYProgress, [0, 0.3, 0.65, 1], [0.2, 1, 0.35, 1]);
+  const coolByScroll = useTransform(scrollYProgress, [0, 0.3, 0.65, 1], [1, 0.35, 0.25, 0.65]);
+  const warmByScroll = useTransform(scrollYProgress, [0, 0.3, 0.65, 1], [0.2, 1, 0.35, 1]);
+  // Reduced motion holds the washes still. The server can't know the
+  // preference, so the switch happens after mount through a motion value:
+  // rendering a different style on the client would be a hydration mismatch.
+  const still = useMotionValue(0);
+  useEffect(() => {
+    still.set(reduced ? 1 : 0);
+  }, [reduced, still]);
+  const cool = useTransform([coolByScroll, still], ([c, s]: number[]) => (s ? 0.7 : c));
+  const warm = useTransform([warmByScroll, still], ([w, s]: number[]) => (s ? 0.4 : w));
 
   return (
     <div aria-hidden className="fixed inset-0 -z-10 overflow-hidden">
@@ -36,7 +47,7 @@ export default function AmbientLight() {
         <motion.div
           className="absolute inset-0"
           style={{
-            opacity: reduced ? 0.7 : cool,
+            opacity: cool,
             background:
               "radial-gradient(58% 52% at 68% 28%, rgba(88,116,214,0.075), transparent 70%)",
           }}
@@ -44,7 +55,7 @@ export default function AmbientLight() {
         <motion.div
           className="absolute inset-0"
           style={{
-            opacity: reduced ? 0.4 : warm,
+            opacity: warm,
             background:
               "radial-gradient(58% 52% at 30% 62%, rgba(227,178,113,0.06), transparent 70%)",
           }}

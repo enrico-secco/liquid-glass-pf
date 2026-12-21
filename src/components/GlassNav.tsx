@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   getContent,
   localeMeta,
@@ -9,6 +9,7 @@ import {
   type Locale,
 } from "@/content/i18n";
 import { EASE } from "@/components/primitives/Reveal";
+import { GlassPressLayer, KIT_SPRING } from "@/components/primitives/glass-press";
 
 const SPRING = { type: "spring" as const, stiffness: 260, damping: 26, mass: 1 };
 
@@ -29,7 +30,6 @@ export default function GlassNav({
   const { site, ui } = getContent(lang);
   const other: Locale = lang === "en" ? "pt" : "en";
   const otherHref = localizedPath(other, variant === "glass" ? "/" : "/memphis");
-  const reduced = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("");
 
@@ -61,7 +61,7 @@ export default function GlassNav({
   return (
     <motion.header
       className="fixed inset-x-0 top-4 z-40 flex justify-center px-4"
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y: -16 }}
+      initial={{ opacity: 0, y: -16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 0.5, ease: [...EASE] }}
     >
@@ -81,13 +81,14 @@ export default function GlassNav({
             "background-color 600ms var(--ease), box-shadow 600ms var(--ease)",
         }}
       >
+        <GlassPressLayer />
         <a
           href="#top"
           className="mr-2 text-sm font-medium tracking-tight sm:mr-4"
-          aria-label={site.name}
         >
           {site.name.split(" ").map((w) => w[0]).join("")}
           <span className="text-(--accent)">.</span>
+          <span className="sr-only"> {site.name}</span>
         </a>
 
         <ul className="flex items-center">
@@ -105,7 +106,8 @@ export default function GlassNav({
                     style={{
                       boxShadow: "inset 0 1px 0 rgba(255,255,255,0.18)",
                     }}
-                    transition={SPRING}
+                    // The kit's sliding lens: quick, with one small overshoot.
+                    transition={KIT_SPRING.slide}
                   />
                 )}
                 <a
@@ -128,7 +130,6 @@ export default function GlassNav({
           href={otherHref}
           hrefLang={localeMeta[other].htmlLang}
           lang={localeMeta[other].htmlLang}
-          aria-label={ui.language.switchLabel}
           title={ui.language.switchLabel}
           onClick={(e) => {
             // Followed by the browser after this handler runs.
@@ -137,6 +138,7 @@ export default function GlassNav({
           className="block rounded-full px-2 py-2 font-mono text-[11px] tracking-[0.12em] text-(--muted) transition-colors duration-300 hover:text-(--fg) sm:px-3"
         >
           {ui.language.switchTo}
+          <span className="sr-only">, {ui.language.switchLabel}</span>
         </a>
       </motion.nav>
     </motion.header>
