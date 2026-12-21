@@ -26,7 +26,10 @@ const require = createRequire(
 const { chromium } = require("playwright");
 const sharp = require("sharp");
 
-const DESKTOP = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 };
+// 2x like the phone shots: the case study shows desktop captures up to
+// 1150 CSS px wide, which a Retina screen draws with ~2300 device pixels.
+// next/image still serves smaller widths to 1x screens and phones.
+const DESKTOP = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 };
 const MOBILE = {
   viewport: { width: 393, height: 852 },
   deviceScaleFactor: 2,

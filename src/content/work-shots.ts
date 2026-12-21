@@ -7,8 +7,8 @@ export const workShots = {
   "jipes": {
     "home-desktop": {
       "src": "/work/jipes/home-desktop.webp",
-      "width": 1440,
-      "height": 900
+      "width": 2880,
+      "height": 1800
     },
     "home-mobile": {
       "src": "/work/jipes/home-mobile.webp",
@@ -17,13 +17,13 @@ export const workShots = {
     },
     "home-full": {
       "src": "/work/jipes/home-full.webp",
-      "width": 1440,
-      "height": 5380
+      "width": 2880,
+      "height": 10760
     },
     "estoque-desktop": {
       "src": "/work/jipes/estoque-desktop.webp",
-      "width": 1440,
-      "height": 900
+      "width": 2880,
+      "height": 1800
     },
     "estoque-mobile": {
       "src": "/work/jipes/estoque-mobile.webp",
@@ -32,8 +32,8 @@ export const workShots = {
     },
     "car-desktop": {
       "src": "/work/jipes/car-desktop.webp",
-      "width": 1440,
-      "height": 900
+      "width": 2880,
+      "height": 1800
     },
     "car-mobile": {
       "src": "/work/jipes/car-mobile.webp",
@@ -42,8 +42,8 @@ export const workShots = {
     },
     "willys-desktop": {
       "src": "/work/jipes/willys-desktop.webp",
-      "width": 1440,
-      "height": 900
+      "width": 2880,
+      "height": 1800
     },
     "willys-mobile": {
       "src": "/work/jipes/willys-mobile.webp",
@@ -74,8 +74,8 @@ export const workShots = {
   "esiosecco": {
     "home-desktop": {
       "src": "/work/esiosecco/home-desktop.webp",
-      "width": 1440,
-      "height": 900
+      "width": 2880,
+      "height": 1800
     },
     "home-mobile": {
       "src": "/work/esiosecco/home-mobile.webp",
@@ -84,18 +84,18 @@ export const workShots = {
     },
     "home-full": {
       "src": "/work/esiosecco/home-full.webp",
-      "width": 1440,
-      "height": 7243
+      "width": 2880,
+      "height": 14486
     },
     "services-desktop": {
       "src": "/work/esiosecco/services-desktop.webp",
-      "width": 1440,
-      "height": 900
+      "width": 2880,
+      "height": 1800
     },
     "request-desktop": {
       "src": "/work/esiosecco/request-desktop.webp",
-      "width": 1440,
-      "height": 900
+      "width": 2880,
+      "height": 1800
     }
   }
 } as const;

@@ -11,7 +11,7 @@ export const content: Content = {
     ...enSite,
     role: "Engenheiro Frontend Sênior",
     statement:
-      "Desenvolvo interfaces web e cuido para que carreguem rápido e sejam boas de usar.",
+      "Desenvolvo interfaces web e cuido para que carreguem rápido e sejam agradáveis de usar.",
     description:
       "Engenheiro Frontend Sênior com mais de 6 anos de React, TypeScript e GraphQL, hoje no replatform do ecommerce da Wiley. Antes, atuou em plataformas de health-tech na Solus Saúde.",
     nav: [
