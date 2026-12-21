@@ -100,16 +100,23 @@ export const clientProjectsPt: ClientProject[] = [
         kicker: "04 / Painel da loja",
         title: "O painel da loja",
         body: "A loja entra com login e gerencia todos os carros, rascunhos incluídos: o status, quais três carros ficam em destaque na home e se cada um aparece no site. Cada toque salva na hora. Para cadastrar um carro, a equipe escolhe fotos da galeria ou tira com a câmera, e o navegador redimensiona e envia as imagens enquanto o formulário ainda está sendo preenchido. O que foi digitado fica no navegador até o salvamento dar certo. O “Publicar” dispara um build de produção por um deploy hook do Workers Builds, e o painel avisa quando a nova versão está no ar.",
-        // Espaço para os prints do painel, capturados num ambiente de teste
-        // (nunca o painel de produção): public/work/jipes/panel-list.webp e
-        // panel-form.webp, depois preencher desktop/mobile aqui e no inglês.
+        // Capturados do painel rodando localmente com um Supabase simulado:
+        // carros, preços e fotos são do estoque público, nunca do painel de
+        // produção nem do banco.
+        desktop: { ...j["panel-list"], alt: "A lista de carros do painel: destaques primeiro, cada um com status, posição de destaque, chave de aparecer no site e botão Divulgar" },
+        mobile: { ...j["panel-form"], alt: "Editando um carro no celular: escolher fotos ou tirar uma, arrastar para reordenar, a primeira é a capa" },
+        path: "jipes.com.br/admin",
       },
       {
         id: "divulgar",
         kicker: "05 / Redes sociais",
         title: "Posts para redes sociais pelo painel",
         body: "Para um carro salvo, o painel desenha num canvas as imagens do carrossel do Instagram (1080×1350), do story (1080×1920) e do WhatsApp (1080×1080). A loja escolhe as fotos. A primeira vira uma capa com o preço e o número dos dois vendedores, e as outras recebem o logo num canto. O “Compartilhar” abre a folha de compartilhamento do celular com todas elas, e o “Baixar” salva o conjunto, em .zip no caso do carrossel. As imagens são geradas no próprio aparelho e não ficam guardadas em lugar nenhum.",
-        // Espaço: public/work/jipes/divulgar.webp (captura de ambiente de teste).
+        // Mesmo ambiente simulado do painel; nome e número dos vendedores nas
+        // capas foram trocados por marcadores.
+        desktop: { ...j["divulgar"], alt: "A página Divulgar: as fotos escolhidas e as capas do carrossel, do story e do WhatsApp, com o carro, o preço e o logo" },
+        mobile: { ...j["divulgar-mobile"], alt: "A capa do carrossel do Instagram no celular, com Compartilhar, Baixar e Copiar legenda" },
+        path: "jipes.com.br/admin/divulgar",
       },
       {
         id: "willys",

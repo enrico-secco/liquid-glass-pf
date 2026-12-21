@@ -149,16 +149,23 @@ export const clientProjects: ClientProject[] = [
         kicker: "04 / Store panel",
         title: "The store's panel",
         body: "The store logs in to manage every car, drafts included: its status, which three cars are featured on the home, and whether it's shown. Each tap saves right away. To add a car, they pick photos from the gallery or take them with the camera, and the browser resizes and uploads them while the form is still being filled in. What they type stays in the browser until the save goes through. “Publicar” starts a production build through a Workers Builds deploy hook, and the panel shows when the new version is live.",
-        // Slot: panel screenshots, captured from a test environment (never
-        // the production panel). Add as public/work/jipes/panel-list.webp
-        // and panel-form.webp, then set desktop/mobile here.
+        // Captured from the panel running locally against a mocked Supabase:
+        // the cars, prices and photos are the public stock, never the
+        // production panel or its database.
+        desktop: { ...j["panel-list"], alt: "The panel's car list: featured cars first, each with its status, featured slot, a shown-on-site switch and a Divulgar button" },
+        mobile: { ...j["panel-form"], alt: "Editing a car on a phone: choose photos or take one, drag to reorder, the first is the cover" },
+        path: "jipes.com.br/admin",
       },
       {
         id: "divulgar",
         kicker: "05 / Social media",
         title: "Social media posts from the panel",
         body: "For a saved car, the panel draws the Instagram carousel (1080×1350), story (1080×1920) and WhatsApp (1080×1080) images on a canvas. The store picks the photos. The first one becomes a cover with the price and both sellers' numbers, and the others get the logo in a corner. “Compartilhar” opens the phone's share sheet with all of them and “Baixar” saves them, as a .zip for a carousel. The images are made on the device and never stored.",
-        // Slot: public/work/jipes/divulgar.webp (test-environment capture).
+        // Same local mock as the panel; the sellers' names and numbers on
+        // the covers are swapped for placeholders.
+        desktop: { ...j["divulgar"], alt: "The Divulgar page: the photos to use, and the carousel, story and WhatsApp covers drawn with the car, price and logo" },
+        mobile: { ...j["divulgar-mobile"], alt: "The Instagram carousel cover on a phone, with Compartilhar, Baixar and Copiar legenda" },
+        path: "jipes.com.br/admin/divulgar",
       },
       {
         id: "willys",
